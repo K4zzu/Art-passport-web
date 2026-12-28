@@ -1,0 +1,108 @@
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --r {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+#carga {
+  --p: 0;
+  --r: 0%;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  background: radial-gradient(circle at 50% 42%, #7a1a3a, #4b0b21 62%, #33071a);
+  color: #f0cd7c;
+  text-align: center;
+  transition: --p 0.5s ease-out;
+}
+#carga.va {
+  pointer-events: none;
+  -webkit-mask: radial-gradient(circle at 50% 46%, #0000 calc(var(--r) - 9%), #000 var(--r));
+  mask: radial-gradient(circle at 50% 46%, #0000 calc(var(--r) - 9%), #000 var(--r));
+  --r: 135%;
+  transition: --r 1.05s cubic-bezier(0.5, 0, 0.3, 1);
+}
+#carga.va > * {
+  opacity: 0;
+  scale: 1.12;
+  transition:
+    opacity 0.3s,
+    scale 0.5s;
+}
+#cG {
+  position: relative;
+  width: min(62vw, 300px);
+  aspect-ratio: 1;
+}
+#cG svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  overflow: visible;
+}
+#cG .g1 {
+  animation: gira 46s linear infinite;
+  opacity: 0.85;
+}
+#cG .g2 {
+  animation: gira 34s linear infinite reverse;
+  opacity: 0.6;
+}
+@keyframes gira {
+  to {
+    transform: rotate(1turn);
+  }
+}
+#cG .ar {
+  position: absolute;
+  inset: -7%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#f0cd7c 0 1.1deg, #0000 1.1deg 5deg);
+  -webkit-mask:
+    radial-gradient(farthest-side, #0000 calc(100% - 13px), #000 calc(100% - 12px)),
+    conic-gradient(#000 calc(var(--p) * 1%), #0003 0);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(farthest-side, #0000 calc(100% - 13px), #000 calc(100% - 12px)) intersect,
+    conic-gradient(#000 calc(var(--p) * 1%), #0003 0);
+}
+#cN {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    400 40px/1 Marcellus,
+    Georgia,
+    serif;
+  color: #fbe9bd;
+}
+#cT {
+  font-weight: 600;
+  font-size: 17px;
+  min-height: 26px;
+  color: #fbe9bd;
+}
+.roto {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: #fbe9bd;
+  background: #4b0b21;
+}

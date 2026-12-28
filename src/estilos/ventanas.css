@@ -1,0 +1,444 @@
+/* formulario de datos */
+.panel {
+  position: fixed;
+  background: var(--papel);
+  border-radius: 20px;
+  box-shadow: 0 18px 50px #0007;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.panel h2 {
+  font-size: 30px;
+}
+#form {
+  right: calc(var(--sr) + 3vw);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(370px, 42vw);
+  max-height: 92vh;
+  padding: 22px;
+}
+#form label,
+#form .rotulo {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 12px 0 0;
+}
+#form .rotulo span {
+  font-weight: 400;
+}
+#form input[type='text'],
+#form select {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  border: 1.5px solid var(--linea);
+  border-radius: 12px;
+  background: #fff;
+  padding: 0 12px;
+  font-size: 16px;
+}
+#firma {
+  width: 100%;
+  height: 96px;
+  border: 1.5px dashed #c9ac84;
+  border-radius: 12px;
+  background: #fff;
+  touch-action: none;
+  display: block;
+  margin-top: 4px;
+  cursor: crosshair;
+}
+.fila {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.fila .btn {
+  flex: 1 1 150px;
+}
+.txt {
+  font-weight: 700;
+  color: var(--azul);
+  min-height: 44px;
+  padding: 0 6px;
+}
+#form small {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #6b4a3c;
+}
+@media (max-aspect-ratio: 1/1) {
+  #form {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: auto;
+    max-height: calc(56vh + var(--sb));
+    padding-bottom: calc(var(--sb) + 22px);
+    border-radius: 20px 20px 0 0;
+  }
+}
+/* ventanas, panel de sonido y resumen del sello */
+.capa {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  place-items: center;
+  padding: calc(var(--st) + 16px) calc(var(--sr) + 16px) calc(var(--sb) + 16px) calc(var(--sl) + 16px);
+  background: #0a140dc0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.capa[open] {
+  display: grid;
+}
+.capa::backdrop {
+  background: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.capa .panel {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 100%;
+  padding: 24px;
+}
+.capa header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.capa header > div {
+  flex: 1;
+}
+.capa .sci {
+  color: #75523f;
+}
+.capa .mensaje {
+  margin: 8px 0 0;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+#lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 42%), 1fr));
+  gap: 14px;
+}
+#lista button {
+  text-align: left;
+  padding: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#lista canvas {
+  width: 100%;
+  aspect-ratio: 10/13;
+  border-radius: 10px;
+  display: block;
+  background: #fff;
+  margin-bottom: 6px;
+  box-shadow: 0 0 0 1.5px var(--linea);
+}
+#lista button:hover canvas {
+  box-shadow: 0 0 0 3px var(--vino);
+}
+#lista small {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: #75523f;
+}
+#ops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 12px;
+}
+#ops button {
+  max-width: 230px;
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--linea);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+}
+#ops canvas {
+  width: 100%;
+  aspect-ratio: 17/22;
+  background: #fff;
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+#ops button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--vino);
+  background: #ffe9b0;
+}
+#dato {
+  left: calc(var(--sl) + 70px);
+  bottom: calc(var(--sb) + 14px);
+  width: min(270px, calc(100vw - 24px));
+  padding: 14px 18px 16px;
+  text-align: left;
+  line-height: 1.45;
+  font-size: 15px;
+  color: var(--tinta);
+  z-index: 2;
+}
+#dato b {
+  font:
+    400 21px/1.1 Marcellus,
+    Georgia,
+    serif;
+  color: var(--vino);
+}
+#dato span {
+  display: block;
+  margin: 6px 0 0;
+}
+@media (max-aspect-ratio: 1/1) {
+  #dato {
+    left: 12px;
+    right: 12px;
+    bottom: auto;
+    top: calc(var(--st) + 68px);
+    width: auto;
+  }
+}
+#comparte .panel {
+  width: min(740px, 100%);
+}
+#comparte .fila .btn {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  padding: 0 16px;
+}
+.qc {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.qc canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1.5px var(--linea);
+  image-rendering: pixelated;
+}
+.qc b {
+  font:
+    400 24px/1.2 Marcellus,
+    Georgia,
+    serif;
+  color: var(--vino);
+}
+.qc p {
+  margin: 8px 0 0;
+  text-wrap: pretty;
+}
+.qc small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #6b4a3c;
+  margin-top: 4px;
+}
+#qUrl {
+  width: 100%;
+  height: 46px;
+  margin-top: 10px;
+  border: 1.5px solid var(--linea);
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+#qMsg {
+  font-weight: 600;
+  min-height: 1.5em;
+}
+@media (max-width: 620px) {
+  .qc {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .qc canvas {
+    width: min(100%, 310px);
+    margin: auto;
+  }
+}
+@media (max-width: 400px) {
+  #cerrar,
+  #mio {
+    padding: 0 13px;
+    font-size: 15px;
+  }
+  .barra {
+    gap: 6px;
+    padding: calc(var(--st) + 10px) calc(var(--sr) + 8px) 10px calc(var(--sl) + 8px);
+  }
+}
+#ficha header {
+  align-items: flex-start;
+}
+.fc {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) 1fr;
+  gap: 26px;
+}
+.fc canvas {
+  width: 100%;
+  aspect-ratio: 10/13;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1.5px var(--linea);
+}
+#ficha dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px 18px;
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--linea);
+}
+#ficha dt {
+  font-size: 14px;
+  color: #75523f;
+}
+#ficha dd {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#ficha ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+#ficha li {
+  line-height: 1.5;
+  text-wrap: pretty;
+  animation: entra 0.42s var(--sale) backwards;
+  animation-delay: calc(var(--i, 0) * 24ms + 0.1s);
+}
+#ficha .sello {
+  margin: 14px 0 0;
+  font-weight: 600;
+  color: var(--vino);
+}
+#ficha .sello:empty {
+  display: none;
+}
+@media (max-width: 620px) {
+  .fc {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .fc canvas {
+    width: 52%;
+    margin: auto;
+  }
+}
+#fin .tie {
+  font-weight: 700;
+  color: var(--vino);
+}
+#fin .fila .btn {
+  flex: 1 1 130px;
+  padding: 0 12px;
+}
+#fin .fila .btn:first-child {
+  flex-grow: 2;
+}
+#sonHome {
+  position: fixed;
+  top: calc(var(--st) + 10px);
+  right: calc(var(--sr) + 12px);
+}
+#audio {
+  right: calc(var(--sr) + 12px);
+  top: calc(var(--st) + 66px);
+  width: min(280px, calc(100vw - 24px));
+  padding: 10px 18px 12px;
+  transform-origin: top right;
+  z-index: 3;
+}
+.sw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  font-weight: 700;
+}
+.sw i {
+  width: 46px;
+  height: 28px;
+  border-radius: 14px;
+  background: #cfc4ae;
+  position: relative;
+  transition: background 0.25s;
+  flex: none;
+}
+.sw i::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0005;
+  transition: translate 0.3s var(--sale);
+}
+.sw[aria-checked='true'] i {
+  background: var(--vino);
+}
+.sw[aria-checked='true'] i::after {
+  translate: 18px 0;
+}
+#audio label {
+  font-size: 14px;
+  display: block;
+}
+#rVol {
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--vino);
+  touch-action: none;
+}
+#rVol:disabled {
+  opacity: 0.4;
+}
+#fin {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--sb) + 20px);
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px));
+  padding: 20px 22px;
+}
+#fin p {
+  margin: 8px 0 0;
+}

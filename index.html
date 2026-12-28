@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pasaporte para colorear</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Un pasaporte de recuerdo en 3D con la fauna y la flora de Colombia: elige una especie, coloréala por números y recibe su sello."
+    />
+    <meta name="theme-color" content="#14251a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pasaporte" />
+    <meta property="og:title" content="Pasaporte para colorear" />
+    <meta
+      property="og:description"
+      content="Doce hojas con la fauna y la flora de Colombia para colorear por números."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon-48.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <style>
+      /* mismo fondo que la pantalla de carga, para que no haya un destello antes de React */
+      html {
+        background: #4b0b21;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Este pasaporte necesita JavaScript para funcionar.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+
+# docs/ NO se ignora: es el sitio compilado que publica GitHub Pages
+
+# Cachés, pruebas y registros
+.vite/
+.eslintcache
+coverage/
+dist/
+*.log
+
+# Variables de entorno y configuración local
+.env
+.env.*
+!.env.example
+*.local
+.claude/settings.local.json
+
+# Editor y sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
