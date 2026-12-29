@@ -52,22 +52,32 @@ export function cuadro(now) {
   }
 }
 
-/* si el equipo va lento, primero baja la nitidez, luego el musgo y por último se detiene la brisa */
-let muestras = 0;
+/* Si el equipo va lento, primero baja la nitidez, luego el musgo y por último se detiene la brisa.
+   Se usa la mediana para que un tirón suelto (compilar un shader) no cuente, y el límite queda por debajo de
+   30 cuadros por segundo: a esa velocidad deja iOS las páginas con ahorro de batería, y no es lentitud. */
+const MUESTRAS = 45;
+const LENTO = 45; // ms por cuadro
+const MUY_LENTO = 60;
+let tiempos = [];
 
-let sumaMs = 0;
+export function nivelPara(mediana, nivel) {
+  if (nivel >= 3 || mediana < (nivel === 2 ? MUY_LENTO : LENTO)) return nivel;
+  return nivel + 1;
+}
 
 function medir(dt) {
   if (dt <= 0 || dt > 900) return;
-  sumaMs += dt;
-  if (++muestras < 36) return;
-  const m = sumaMs / muestras;
-  muestras = sumaMs = 0;
-  if (m < 27 || mundo.quieto) return;
-  const n = ++brisa.nivel;
-  if (n === 1) mundo.R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.35));
-  else if (n === 2) mundo.musgo.count = Math.floor(mundo.musgo.count * 0.6);
+  tiempos.push(dt);
+  if (tiempos.length < MUESTRAS) return;
+  const mediana = tiempos.sort((a, b) => a - b)[MUESTRAS >> 1];
+  tiempos = [];
+  const n = nivelPara(mediana, brisa.nivel);
+  if (n === brisa.nivel) return;
+  brisa.nivel = n;
+  if (n === 1) {
+    mundo.R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.35));
+    redimensionar();
+  } else if (n === 2) mundo.musgo.count = Math.floor(mundo.musgo.count * 0.6);
   else mundo.quieto = true;
-  if (n === 1) redimensionar();
   mundo.dirty = true;
 }

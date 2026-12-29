@@ -17,9 +17,11 @@ let ui = {
   vertical: innerWidth <= innerHeight,
   accesos: { L: null, R: null },
   dialogo: null, // indice | exporta | comparte | ficha
+  cerrando: false, // la ventana abierta está saliendo
   especie: null, // clave de la ficha abierta
   exporta: { especie: null, version: 'blanco', aviso: '' },
   audio: false,
+  pideToque: false, // el sensor de inclinación necesita un toque para arrancar
   inclinacion: 'apagada', // apagada | esperando | activa | negada | sin-sensor
   /* taller de colorear */
   lamina: null, // clave de la última lámina abierta

@@ -12,7 +12,8 @@ const RECORRIDO = 14 * RAD; // inclinación que equivale a llevar el ratón al b
 const RECENTRAR = 25000; // ms que tarda en acostumbrarse a una postura nueva
 const RUIDO = 0.012; // temblor del sensor que no vale la pena dibujar
 const SUAVIZADO = 0.15; // del acelerómetro, que también siente el pulso de la mano
-const PACIENCIA = 3000; // ms sin lecturas para avisar que no hay sensor
+const PACIENCIA = 6000; // ms sin lecturas para avisar que no hay sensor
+const REINTENTO = 1200; // ms entre intentos de despertar el sensor
 
 export const ES_TACTIL = navigator.maxTouchPoints > 0 && matchMedia('(pointer:coarse)').matches;
 const pedirPermiso = globalThis.DeviceOrientationEvent?.requestPermission; // solo existe en iOS
@@ -53,13 +54,15 @@ let ultima = 0;
 let conGiroscopio = false;
 let suave = null;
 let espera = 0;
+let reintento = 0;
 
 export const hayInclinacion = () => leer().inclinacion === 'activa';
 
 function mover(gravedad) {
   if (leer().inclinacion !== 'activa') {
     clearTimeout(espera);
-    setUi({ inclinacion: 'activa' });
+    clearInterval(reintento);
+    setUi({ inclinacion: 'activa', pideToque: false });
   }
   const giro = screen.orientation?.angle ?? window.orientation ?? 0;
   const ahora = posturaDe(gravedad, giro);
@@ -92,22 +95,28 @@ function alAcelerar({ accelerationIncludingGravity: a }) {
   mover(suave);
 }
 
-function escuchar() {
-  centro = suave = null;
-  conGiroscopio = false;
+/* Volver a suscribirse obliga al navegador a encender el sensor de nuevo: al cargar puede no estar listo. */
+function suscribir() {
+  removeEventListener('deviceorientation', alGirar);
+  removeEventListener('devicemotion', alAcelerar);
   addEventListener('deviceorientation', alGirar);
   // en iOS el acelerómetro usa el signo contrario, pero allí siempre hay giroscopio
   if (!pedirPermiso) addEventListener('devicemotion', alAcelerar);
+}
+
+function escuchar() {
+  callar();
+  centro = suave = null;
+  conGiroscopio = false;
   setUi({ inclinacion: 'esperando' });
-  clearTimeout(espera);
-  espera = setTimeout(
-    () => leer().inclinacion === 'esperando' && setUi({ inclinacion: 'sin-sensor' }),
-    PACIENCIA,
-  );
+  suscribir();
+  reintento = setInterval(suscribir, REINTENTO);
+  espera = setTimeout(() => setUi({ inclinacion: 'sin-sensor' }), PACIENCIA);
 }
 
 function callar() {
   clearTimeout(espera);
+  clearInterval(reintento);
   removeEventListener('deviceorientation', alGirar);
   removeEventListener('devicemotion', alAcelerar);
   mundo.tx = mundo.ty = 0;
@@ -146,17 +155,24 @@ export function alternarInclinacion() {
   else callar();
 }
 
-export function conectarInclinacion() {
+export async function conectarInclinacion() {
   if (!ES_TACTIL || !quiereInclinacion()) return;
-  if (!pedirPermiso) {
-    activar();
-    return;
-  }
-  // iOS: se intenta en cada toque hasta que la persona responda
+  // si en iOS ya había permiso, esto arranca solo; si no, hay que esperar un toque
+  const resuelto = await activar();
   const eventos = ['touchend', 'click'];
-  const intentar = async () => {
-    const resuelto = !quiereInclinacion() || leer().inclinacion !== 'apagada' || (await activar());
-    if (resuelto) for (const e of eventos) removeEventListener(e, intentar, true);
+  let tocado = false;
+  const alTocar = async () => {
+    tocado = true;
+    setUi({ pideToque: false });
+    const falta = quiereInclinacion() && !['activa', 'negada'].includes(leer().inclinacion);
+    if (!falta || (await activar())) for (const e of eventos) removeEventListener(e, alTocar, true);
   };
-  for (const e of eventos) addEventListener(e, intentar, true);
+  for (const e of eventos) addEventListener(e, alTocar, true);
+  setTimeout(
+    () => {
+      if (['apagada', 'esperando'].includes(leer().inclinacion) && quiereInclinacion() && !tocado)
+        setUi({ pideToque: true });
+    },
+    resuelto ? REINTENTO * 2 : 0,
+  );
 }

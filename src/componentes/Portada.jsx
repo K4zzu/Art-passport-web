@@ -37,11 +37,15 @@ export function Portada() {
   const visita = useTienda(esVisita);
   const nombre = useTienda(() => partida.who.nombre);
   const sellos = useTienda(selladas);
+  const pideToque = useTienda((ui) => ui.pideToque);
   const { titulo, parrafo, boton } = textos({ nombre, visita, sellos, error });
   return (
     <main id="home" className={oculta ? 'fuera' : ''}>
       <h1>{titulo}</h1>
       <p>{parrafo}</p>
+      <p id="pideToque" className={pideToque ? 'on' : ''} aria-hidden={!pideToque}>
+        Toca la pantalla y luego inclina el celular
+      </p>
       <button
         type="button"
         className="btn"

@@ -227,6 +227,7 @@ export async function terminarLamina() {
   await animar(500, (t) => mezclarVista(desde, vistaCompleta(), t));
 
   avance.done = Date.now();
+  setUi({ sellada: L.key }); // el resumen se monta oculto desde ya, para que luego entre con transición
   guardar();
   avance.hideStamp = 1; // el sello aparece cuando golpea, no antes
   pintarHoja(L.pg);
@@ -258,7 +259,7 @@ export async function terminarLamina() {
   });
   await esperar(250);
   nivelarParalaje(1, 700);
-  setUi({ sellada: L.key, vista: 'fin', ocupado: false });
+  setUi({ vista: 'fin', ocupado: false });
 }
 
 /** Desde el sello: a la siguiente hoja sin terminar o, si ya no quedan, a la colección de sellos. */

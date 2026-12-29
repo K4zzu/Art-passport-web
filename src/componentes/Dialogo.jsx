@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { setUi, useTienda } from '@/nucleo/tienda.js';
+import { cerrarDialogo } from '@/juego/ventanas.js';
 import { BotonIcono } from './Icono.jsx';
 
 /**
@@ -8,6 +9,7 @@ import { BotonIcono } from './Icono.jsx';
  */
 export function Dialogo({ nombre, titulo, subtitulo, children }) {
   const abierto = useTienda((ui) => ui.dialogo === nombre);
+  const cerrando = useTienda((ui) => ui.cerrando && ui.dialogo === nombre);
   const dialogo = useRef(null);
   const idTitulo = `titulo-${nombre}`;
 
@@ -21,10 +23,14 @@ export function Dialogo({ nombre, titulo, subtitulo, children }) {
     <dialog
       ref={dialogo}
       id={nombre}
-      className="capa"
+      className={cerrando ? 'capa cerrando' : 'capa'}
       aria-labelledby={idTitulo}
-      onClose={() => abierto && setUi({ dialogo: null })}
-      onClick={(e) => e.target === dialogo.current && dialogo.current.close()}
+      onCancel={(e) => {
+        e.preventDefault();
+        cerrarDialogo();
+      }}
+      onClose={() => abierto && setUi({ dialogo: null, cerrando: false })}
+      onClick={(e) => e.target === dialogo.current && cerrarDialogo()}
     >
       <div className="panel">
         <header>
@@ -32,7 +38,7 @@ export function Dialogo({ nombre, titulo, subtitulo, children }) {
             <h2 id={idTitulo}>{titulo}</h2>
             {subtitulo && <i className="sci">{subtitulo}</i>}
           </div>
-          <BotonIcono icono="cerrar" nombre="Cerrar" data-x="" onClick={() => dialogo.current.close()} />
+          <BotonIcono icono="cerrar" nombre="Cerrar" data-x="" onClick={cerrarDialogo} />
         </header>
         {children}
       </div>

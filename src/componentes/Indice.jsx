@@ -1,7 +1,8 @@
 import { avanceDe, fraccion, porcentaje } from '@/nucleo/partida.js';
-import { setUi, useTienda } from '@/nucleo/tienda.js';
+import { useTienda } from '@/nucleo/tienda.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { irA, ULTIMA } from '@/juego/navegacion.js';
+import { cerrarDialogo } from '@/juego/ventanas.js';
 import { Dialogo } from './Dialogo.jsx';
 import { Miniatura, pintarHojaChica, pintarIndice } from './Miniatura.jsx';
 
@@ -13,7 +14,7 @@ function estado(lamina) {
 
 function Entrada({ pagina, orden, titulo, detalle, pintar }) {
   const ir = () => {
-    setUi({ dialogo: null });
+    cerrarDialogo();
     irA(pagina);
   };
   return (

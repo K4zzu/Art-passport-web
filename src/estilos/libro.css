@@ -198,3 +198,28 @@
     font-size: 14px;
   }
 }
+
+/* invitación al primer toque: sin él, iOS no deja leer el sensor de inclinación */
+#home #pideToque {
+  display: none;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 14px;
+  padding: 8px 16px;
+  border-radius: 18px;
+  background: #0c1a11c0;
+  font-size: 15px;
+  font-weight: 600;
+}
+#home #pideToque.on {
+  display: block;
+  animation: aparece 0.4s ease;
+}
+@media (max-aspect-ratio: 1/1) {
+  #home #pideToque {
+    margin: auto 0 14px;
+  }
+  #home #pideToque.on + #abrir {
+    margin-top: 0;
+  }
+}
