@@ -30,7 +30,7 @@ export function encuadreDe(modo) {
   if (modo === 'portada')
     return v
       ? encuadrar(
-          { x: x + w * 0.1, y: y + h * 0.27, w: w * 0.8, h: h * 0.56 },
+          { x: x + w * 0.1, y: y + h * 0.27, w: w * 0.8, h: Math.min(h * 0.56, h * 0.73 - 160) },
           0.51,
           0,
           1.25,

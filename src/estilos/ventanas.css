@@ -463,3 +463,79 @@
 #fin p {
   margin: 8px 0 0;
 }
+
+/* créditos */
+#creditos .panel {
+  width: min(560px, 100%);
+}
+.idea {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, #7d1c3c, #560d27);
+  color: #f7e3c4;
+  text-align: center;
+  padding: 22px 18px 28px;
+}
+.idea::before,
+.idea::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #e9bf5b73;
+  border-radius: 10px;
+  pointer-events: none;
+}
+.idea::after {
+  inset: 13px;
+  border-color: #e9bf5b38;
+  border-radius: 7px;
+}
+.idea i {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 10px;
+  background: linear-gradient(#f6dc97, #d9a74a);
+  -webkit-mask: url('@/assets/vinetas/colibri.webp') center/contain no-repeat;
+  mask: url('@/assets/vinetas/colibri.webp') center/contain no-repeat;
+}
+.idea span {
+  display: block;
+  font-size: 16px;
+}
+.idea strong {
+  display: block;
+  font:
+    400 clamp(28px, 7.4vw, 42px)/1.12 Marcellus,
+    Georgia,
+    serif;
+  color: #f0cd7c;
+  margin-top: 6px;
+  text-wrap: balance;
+}
+#creditos h3 {
+  font:
+    400 23px/1.2 Marcellus,
+    Georgia,
+    serif;
+  color: var(--vino);
+  margin: 22px 0 8px;
+}
+#creditos p {
+  margin: 0;
+  line-height: 1.5;
+}
+#creditos ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  line-height: 1.45;
+}
+#creditos a {
+  color: var(--vino);
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}

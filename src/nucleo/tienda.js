@@ -16,7 +16,7 @@ let ui = {
   pagina: 0,
   vertical: innerWidth <= innerHeight,
   accesos: { L: null, R: null },
-  dialogo: null, // indice | exporta | comparte | ficha
+  dialogo: null, // indice | exporta | comparte | ficha | creditos
   cerrando: false, // la ventana abierta está saliendo
   especie: null, // clave de la ficha abierta
   exporta: { especie: null, version: 'blanco', aviso: '' },

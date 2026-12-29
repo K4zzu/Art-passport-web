@@ -1,6 +1,6 @@
 import { NUM_LAMINAS } from '@/nucleo/util.js';
 import { empezadas, esVisita, partida, selladas } from '@/nucleo/partida.js';
-import { useTienda } from '@/nucleo/tienda.js';
+import { setUi, useTienda } from '@/nucleo/tienda.js';
 import { entrarAlPasaporte } from '@/juego/gestos.js';
 import { volverAlMio } from '@/juego/visitas.js';
 
@@ -60,9 +60,20 @@ export function Portada() {
       >
         {listo || error ? boton : 'Cargando…'}
       </button>
-      <button type="button" className="btn sec" id="mio2" hidden={!visita} onClick={volverAlMio}>
-        Hacer el mío
-      </button>
+      <div className="bajo">
+        <button type="button" className="btn sec" id="mio2" hidden={!visita} onClick={volverAlMio}>
+          Hacer el mío
+        </button>
+        <button
+          type="button"
+          className="btn"
+          id="bCred"
+          aria-haspopup="dialog"
+          onClick={() => setUi({ dialogo: 'creditos' })}
+        >
+          Créditos
+        </button>
+      </div>
     </main>
   );
 }

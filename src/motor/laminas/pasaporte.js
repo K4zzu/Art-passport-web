@@ -358,7 +358,7 @@ export function pintarContratapa(c) {
   guarda(c);
   const W = HOJA.w,
     M = W / 2,
-    O = LAMINAS.find((L) => L.key === 'colibri').vig,
+    O = LAMINAS.find((L) => L.key === 'jaguar').vig,
     oro = (y0, y1) => {
       const g = c.createLinearGradient(0, y0, W, y1);
       g.addColorStop(0, '#f6dc97');
@@ -366,7 +366,9 @@ export function pintarContratapa(c) {
       g.addColorStop(1, '#f3d488');
       return g;
     };
-  c.drawImage(entintar(O, 400, (400 * O.height) / O.width, ['#f0cd7c', '#d9a74a']), M - 200, 130);
+  const ancho = 660;
+  const alto = (ancho * O.height) / O.width;
+  c.drawImage(entintar(O, ancho, alto, ['#f0cd7c', '#d9a74a']), M - ancho / 2, 350 - alto / 2);
   // medallón de guilloché alrededor del nombre
   c.save();
   c.fillStyle = '#5c0f29b8';

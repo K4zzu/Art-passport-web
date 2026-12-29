@@ -11,6 +11,7 @@ import { Indice } from './Indice.jsx';
 import { Descargar } from './Descargar.jsx';
 import { Compartir } from './Compartir.jsx';
 import { Ficha } from './Ficha.jsx';
+import { Creditos } from './Creditos.jsx';
 import { useTienda } from '@/nucleo/tienda.js';
 
 export default function Pasaporte() {
@@ -36,6 +37,7 @@ export default function Pasaporte() {
       <Descargar />
       <Compartir />
       <Ficha />
+      <Creditos />
     </>
   );
 }
