@@ -25,12 +25,6 @@ const TRAZOS = {
       <path d="M20 20l-4.6-4.6M11 8.5v5M8.5 11h5" />
     </>
   ),
-  balde: (
-    <>
-      <path d="M4 12l8-8 8 8-7 7a2 2 0 01-3 0z" />
-      <path d="M5 12h14M20.5 16c1.2 1.7 1.5 2.4 1.5 3a1.5 1.5 0 01-3 0c0-.6.3-1.3 1.5-3z" />
-    </>
-  ),
   completa: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
   sonido: <path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11" />,
   silencio: <path d="M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4" />,

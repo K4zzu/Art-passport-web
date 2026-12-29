@@ -44,7 +44,7 @@ export const musica = (() => {
         gan.gain.value = 0;
         gan.connect(ctx.destination);
       }
-      if (ctx.state !== 'running') ctx.resume();
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
     } catch {
       return;
     }
@@ -77,5 +77,21 @@ export const musica = (() => {
   document.addEventListener('visibilitychange', () => {
     if (ctx && src) document.hidden ? ctx.suspend() : partida.mus && ctx.resume();
   });
-  return { iniciar, preparar, poner, estado: () => ({ ctx: ctx?.state, suena: !!src, g: gan?.gain.value }) };
+  /* Si la música está encendida, arranca con el primer toque en cualquier parte. Se queda escuchando porque
+     iOS puede cortar el audio (una llamada, otra app) y solo deja retomarlo con otro toque. Se usan los eventos
+     que los navegadores aceptan como gesto: `pointerdown` no cuenta en pantallas táctiles. */
+  function escucharToques() {
+    const despertar = () => {
+      if (partida.mus && (!src || ctx.state !== 'running')) iniciar();
+    };
+    for (const e of ['pointerup', 'click', 'keydown'])
+      addEventListener(e, despertar, { capture: true, passive: true });
+  }
+  return {
+    iniciar,
+    escucharToques,
+    preparar,
+    poner,
+    estado: () => ({ ctx: ctx?.state, suena: !!src, g: gan?.gain.value }),
+  };
 })();

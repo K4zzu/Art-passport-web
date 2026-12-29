@@ -1,4 +1,5 @@
 /** Láminas en PDF y PNG, y la tarjeta con el código QR. */
+import { codigo } from '@/compartir/codigo.js';
 import { crearLienzo } from '@/nucleo/util.js';
 import { avanceDe, conNombreEnQR, fraccion, partida } from '@/nucleo/partida.js';
 import { leer, setUi } from '@/nucleo/tienda.js';
@@ -94,7 +95,7 @@ export const descargarCuaderno = () =>
   );
 
 /* ---------- tarjeta con el QR ---------- */
-export async function descargarTarjeta(lienzoQR, resumen) {
+export async function descargarTarjeta(matriz, resumen) {
   const c = crearLienzo(1080, 1350);
   const x = c.getContext('2d');
   const centro = 540;
@@ -109,13 +110,7 @@ export async function descargarTarjeta(lienzoQR, resumen) {
   x.textAlign = 'center';
   texto('Pasaporte para colorear', 122, '84px Marcellus,serif', '#f0cd7c');
   texto(resumen, 190, '600 36px Figtree,sans-serif', '#f0cd7c');
-  // el QR se agranda por un número entero para que la cámara lo lea bien
-  x.imageSmoothingEnabled = false;
-  x.fillStyle = '#fff';
-  x.fillRect(190, 310, 700, 700);
-  const modulos = lienzoQR.width / 14;
-  const lado = Math.floor(700 / modulos) * modulos;
-  x.drawImage(lienzoQR, centro - lado / 2, 660 - lado / 2, lado, lado);
+  codigo.pintar(x, matriz, 190, 310, 700, '#3d0a1e', 4);
   const { nombre } = partida.who;
   if (nombre && conNombreEnQR()) texto(nombre.slice(0, 30), 1110, '62px Marcellus,serif', '#3d0a1e', 960);
   texto('Escanea y mira mi avance', 1190, '600 38px Figtree,sans-serif', '#3d0a1e');

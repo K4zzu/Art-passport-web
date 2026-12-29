@@ -7,7 +7,7 @@ import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { abrirDescargas } from '@/juego/descargas.js';
 import { verCompleta } from '@/juego/hoja2d.js';
 import { abrirFicha, salirDeLamina } from '@/juego/lamina.js';
-import { darPista, deshacer, elegirColor, faltan, llenarColor, ocultarDato } from '@/juego/pintar.js';
+import { darPista, deshacer, elegirColor, faltan, ocultarDato } from '@/juego/pintar.js';
 import { BotonIcono, Icono } from './Icono.jsx';
 import { BotonSonido } from './Sonido.jsx';
 
@@ -74,7 +74,7 @@ function Titulo({ lamina }) {
 
 function Herramientas({ lamina }) {
   const puedeDeshacer = useTienda((ui) => ui.puedeDeshacer);
-  const nadaQueLlenar = useTienda((ui) => ui.color < 0 || !faltan(lamina, ui.color));
+  const nadaQueBuscar = useTienda((ui) => ui.color < 0 || !faltan(lamina, ui.color));
   return (
     <div id="herr" role="toolbar" aria-label="Herramientas">
       <BotonIcono
@@ -90,16 +90,8 @@ function Herramientas({ lamina }) {
         id="pista"
         nombre="Mostrar dónde falta este color"
         titulo="¿Dónde falta?"
-        disabled={nadaQueLlenar}
+        disabled={nadaQueBuscar}
         onClick={darPista}
-      />
-      <BotonIcono
-        icono="balde"
-        id="balde"
-        nombre="Llenar todas las zonas de este número"
-        titulo="Llenar todo este número"
-        disabled={nadaQueLlenar}
-        onClick={llenarColor}
       />
       <BotonIcono
         icono="completa"

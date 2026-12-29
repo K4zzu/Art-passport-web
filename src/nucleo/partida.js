@@ -5,7 +5,8 @@ import { LAMINAS } from '@/motor/laminas/niveles.js';
 const CLAVE = 'pasaporte-colorear-v2';
 
 const NUEVA = {
-  who: { nombre: '', ciudad: '', cumple: '', fav: '', foto: '', firma: '', fecha: 0 },
+  // pais: código ISO; nacimiento: AAAA-MM-DD
+  who: { nombre: '', pais: '', nacimiento: '', fav: '', foto: '', firma: '', fecha: 0 },
   lv: {}, // por especie: { open, f: '0101…' (zonas pintadas), done: fecha del sello, t: ms coloreando }
   snd: true,
   mus: true,

@@ -34,11 +34,11 @@ Node 22.12 o superior.
 ## Probar en el celular
 
 Con el celular en la misma red Wi-Fi, corre `npm run dev` y abre la dirección «Network» que aparece en la
-terminal. La instalación, el modo sin conexión y el menú de compartir de iOS necesitan HTTPS: pruébalos en el
+terminal. La instalación, el modo sin conexión, el sensor de inclinación y el menú de compartir de iOS necesitan HTTPS: pruébalos en el
 sitio publicado.
 
 Antes de publicar un cambio grande, revisa en un iPhone y en un Android: la música, pintar con un dedo, acercar
-con dos, girar el celular y descargar una lámina.
+con dos, girar el celular, inclinarlo (la escena se mueve; iOS pide permiso) y descargar una lámina.
 
 ## Cómo está organizado
 
@@ -56,7 +56,7 @@ src/
 La partida es un objeto mutable porque el motor la lee en cada fotograma. Los componentes se enteran de los
 cambios con `useTienda(selector)`, que solo los vuelve a pintar si cambia el dato que usan.
 
-Los datos personales se guardan en `localStorage`. La foto, la firma, el cumpleaños y el lugar de origen nunca
+Los datos personales se guardan en `localStorage`. La foto, la firma, la fecha de nacimiento y el país de origen nunca
 van en el código QR.
 
 three.js está fijado en 0.158 porque el holograma y la brisa modifican sus shaders internos: si lo actualizas,

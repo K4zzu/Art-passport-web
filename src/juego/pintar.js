@@ -64,22 +64,18 @@ export function pintarEn(px, py, toque) {
   const avance = avanceDe(lamina);
   if (i < 0 || avance.f[i] === '1' || avance.done) return;
   const zona = lamina.regions[i];
-  if (zona.c === color) return rellenar([i], x, y);
+  if (zona.c === color) return rellenar(i, x, y);
   if (toque) {
     efectos.no();
     avisarTexto(`Esa zona es el ${zona.c + 1}, ${lamina.pal[zona.c][0].toLowerCase()}`);
   }
 }
 
-function rellenar(zonas, x, y) {
-  const ahora = performance.now();
-  zonas.forEach((i, n) => {
-    marcar(i, '1');
-    const zona = taller.lamina.regions[i];
-    taller.rellenos.set(i, { t: ahora + n * 28, x: x ?? zona.x, y: y ?? zona.y });
-  });
-  if (trazo) trazo.push(...zonas);
-  else taller.historial.push(zonas);
+function rellenar(i, x, y) {
+  marcar(i, '1');
+  taller.rellenos.set(i, { t: performance.now(), x, y });
+  if (trazo) trazo.push(i);
+  else taller.historial.push([i]);
   setUi({ puedeDeshacer: true });
   efectos.pop(taller.color);
   trasPintar();
@@ -113,11 +109,6 @@ export function deshacer() {
   setUi({ puedeDeshacer: taller.historial.length > 0 });
   guardar();
   elegirColor(taller.lamina.regions[zonas[0]].c);
-}
-
-export function llenarColor() {
-  const zonas = pendientes();
-  if (zonas.length) rellenar(zonas);
 }
 
 /** Acerca la vista a la zona más pequeña que falta: es la más difícil de encontrar. */

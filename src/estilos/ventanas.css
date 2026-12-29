@@ -29,6 +29,7 @@
   font-weight: 400;
 }
 #form input[type='text'],
+#form input[type='date'],
 #form select {
   width: 100%;
   height: 46px;
@@ -38,6 +39,17 @@
   background: #fff;
   padding: 0 12px;
   font-size: 16px;
+}
+/* iOS le da a la fecha su propia forma, ancho y centrado */
+#form input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  text-align: left;
+}
+#form input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
 }
 #firma {
   width: 100%;
@@ -236,12 +248,12 @@
   gap: 26px;
   align-items: start;
 }
-.qc canvas {
+.qc svg {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 12px;
   box-shadow: 0 0 0 1.5px var(--linea);
-  image-rendering: pixelated;
+  background: #fff;
 }
 .qc b {
   font:
@@ -279,7 +291,7 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .qc canvas {
+  .qc svg {
     width: min(100%, 310px);
     margin: auto;
   }

@@ -9,7 +9,7 @@ import { cajaVineta } from '@/motor/laminas/hojas.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { aPantalla, encuadrar, moverCamara } from '@/motor/libro/camara.js';
 import { pasarHojas } from '@/motor/libro/escena.js';
-import { ALTO_HOJA } from '@/motor/libro/mundo.js';
+import { ALTO_HOJA, mundo } from '@/motor/libro/mundo.js';
 import { pintarHoja, pintarTapas, prepararHojas, texturas } from '@/motor/libro/texturas.js';
 
 export const ULTIMA = 14;
@@ -86,6 +86,7 @@ export function calcularAccesos() {
     };
   };
   setUi({ accesos: { L: acceso(0), R: acceso(1) } });
+  mundo.dirty = true; // con animaciones reducidas no habría otro fotograma que los colocara
 }
 
 /** Coloca los botones sobre el libro. Corre en cada fotograma, así que escribe directo en el DOM. */

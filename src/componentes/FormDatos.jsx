@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { PAISES } from '@/datos/paises.js';
+import { hoyISO, PRIMER_DIA } from '@/nucleo/fechas.js';
 import { partida } from '@/nucleo/partida.js';
 import { useTienda } from '@/nucleo/tienda.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
@@ -26,6 +28,7 @@ export function FormDatos() {
   const visible = useTienda((ui) => ui.vista === 'datos');
   const listo = useTienda((ui) => ui.listo);
   const favorita = useTienda(() => partida.who.fav);
+  const pais = useTienda(() => partida.who.pais);
   const conFoto = useTienda(() => !!partida.who.foto);
   const formulario = useRef(null);
   const archivo = useRef(null);
@@ -56,14 +59,23 @@ export function FormDatos() {
         maxLength={34}
         placeholder="Como quieras que aparezca"
       />
+      <label htmlFor="fPais">País de origen</label>
+      <select id="fPais" value={pais} onChange={(e) => cambiarDato('pais', e.target.value)}>
+        <option value="">Escoge uno</option>
+        {PAISES.map(([codigo, nombre]) => (
+          <option key={codigo} value={codigo}>
+            {nombre}
+          </option>
+        ))}
+      </select>
       <Campo
-        id="fCiudad"
-        campo="ciudad"
-        etiqueta="Lugar de origen"
-        maxLength={28}
-        placeholder="De dónde eres"
+        id="fNacimiento"
+        type="date"
+        campo="nacimiento"
+        etiqueta="Fecha de nacimiento"
+        min={PRIMER_DIA}
+        max={hoyISO()}
       />
-      <Campo id="fCumple" campo="cumple" etiqueta="Cumpleaños" maxLength={24} placeholder="Día y mes" />
       <label htmlFor="fFav">Especie favorita</label>
       <select id="fFav" value={favorita} onChange={(e) => cambiarDato('fav', e.target.value)}>
         <option value="">Escoge una</option>

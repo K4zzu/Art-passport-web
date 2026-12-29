@@ -1,6 +1,7 @@
 import { beforeAll, expect, it } from 'vitest';
 import * as P from '@/nucleo/partida.js';
-import { duracion, reloj } from '@/nucleo/fechas.js';
+import { PAISES, nombrePais } from '@/datos/paises.js';
+import { duracion, fechaNacimiento, reloj } from '@/nucleo/fechas.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { ponerLaminas } from './laminas.js';
 
@@ -35,4 +36,16 @@ it('escribe duraciones y reloj', () => {
   expect(duracion(18000)).toBe('18 s');
   expect(duracion(3725000)).toBe('1 h 2 min');
   expect(reloj(65000)).toBe('1:05');
+});
+
+it('muestra la fecha de nacimiento sin correr el día y descarta las imposibles', () => {
+  expect(fechaNacimiento('1999-05-03')).toBe('03 MAY 1999');
+  for (const f of ['', undefined, '0199-05-03', '2999-01-01']) expect(fechaNacimiento(f)).toBe('');
+});
+
+it('lista los países en español, con Colombia de primera y sin repetir', () => {
+  expect(PAISES[0]).toEqual(['CO', 'Colombia']);
+  expect(nombrePais('DE')).toBe('Alemania');
+  expect(new Set(PAISES.map(([, n]) => n)).size).toBe(PAISES.length);
+  expect(PAISES.every(([c, n]) => n && n !== c)).toBe(true);
 });

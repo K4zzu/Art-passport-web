@@ -14,6 +14,7 @@ import { crearEntorno, crearMundo } from '@/motor/libro/escena.js';
 import { mundo } from '@/motor/libro/mundo.js';
 import { pintarTapas, prepararHojas, texturaDe } from '@/motor/libro/texturas.js';
 import { conectarGestos } from './gestos.js';
+import { conectarInclinacion } from './inclinacion.js';
 import { medirLienzo, redibujar, taller, vistaCompleta } from './hoja2d.js';
 import { calcularAccesos, colocarAccesos, encuadreDe, mostrar } from './navegacion.js';
 import { iniciarCronometro } from './pintar.js';
@@ -122,6 +123,8 @@ async function arrancar() {
   mundo.R.render(mundo.sc, mundo.cam);
 
   conectarGestos();
+  musica.escucharToques();
+  conectarInclinacion();
   iniciarCronometro();
   cuidarContexto();
   addEventListener('resize', alCambiarTamano);

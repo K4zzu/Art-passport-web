@@ -16,8 +16,8 @@ const ejemplo = () => {
       fecha,
       foto: 'data:secreta',
       firma: 'data:firma',
-      ciudad: 'Cali',
-      cumple: '3 de mayo',
+      pais: 'CO',
+      nacimiento: '1999-05-03',
     },
     lv: {
       [a.key]: { open: 1, f: '1'.repeat(a.n), done: fecha, t: 125000 },
@@ -36,9 +36,9 @@ describe('código para compartir', () => {
     expect(vuelta.lv.mariposas.open).toBe(0);
   });
 
-  it('no incluye foto, firma, ciudad ni cumpleaños', () => {
+  it('no incluye foto, firma, país ni fecha de nacimiento', () => {
     const { who } = codigo.abrir(codigo.cifrar(ejemplo()).replace(/^/, 'p-'));
-    expect(who).toMatchObject({ foto: '', firma: '', ciudad: '', cumple: '' });
+    expect(who).toMatchObject({ foto: '', firma: '', pais: '', nacimiento: '' });
   });
 
   it('puede ir sin nombre', () => {

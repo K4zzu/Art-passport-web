@@ -3,7 +3,7 @@ import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { clamp } from '@/nucleo/util.js';
 
 /* Compartir: el avance viaja comprimido en el propio enlace (#p-…), así que el código QR no necesita servidor ni cuenta.
-   Solo van nombre, especie favorita, fecha de expedición y estado de cada hoja. Nunca foto, firma, cumpleaños ni ciudad. */
+   Solo van nombre, especie favorita, fecha de expedición y estado de cada hoja. Nunca foto, firma, fecha de nacimiento ni país. */
 const ENLACE = location.origin + location.pathname.replace(/index\.html$/, '');
 
 export const codigo = (() => {
@@ -112,8 +112,8 @@ export const codigo = (() => {
       return {
         who: {
           nombre: nm,
-          ciudad: '',
-          cumple: '',
+          pais: '',
+          nacimiento: '',
           fav: LAMINAS[f - 1]?.key || '',
           foto: '',
           firma: '',

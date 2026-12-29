@@ -12,6 +12,7 @@ import { aMesa } from '@/motor/libro/camara.js';
 import { acomodarHojas } from '@/motor/libro/escena.js';
 import { mundo } from '@/motor/libro/mundo.js';
 import { prepararHojas } from '@/motor/libro/texturas.js';
+import { hayInclinacion } from './inclinacion.js';
 import { abrirLamina, salirDeLamina } from './lamina.js';
 import { abrirLibro, avanzar, cerrarLibro, editarDatos, irA, pliegoDe, ULTIMA } from './navegacion.js';
 import { acercarEn, acotar, redibujar, taller } from './hoja2d.js';
@@ -162,8 +163,10 @@ function bajarEnLibro(e) {
 }
 
 function moverEnLibro(e) {
-  mundo.tx = (e.clientX / innerWidth) * 2 - 1;
-  mundo.ty = (e.clientY / innerHeight) * 2 - 1;
+  if (e.pointerType === 'mouse' || !hayInclinacion()) {
+    mundo.tx = (e.clientX / innerWidth) * 2 - 1;
+    mundo.ty = (e.clientY / innerHeight) * 2 - 1;
+  }
   const { modo, ocupado, pagina } = leer();
   if (!arrastre) {
     if (e.pointerType !== 'mouse') return;

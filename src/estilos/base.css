@@ -207,6 +207,25 @@ button:disabled {
   opacity: 0;
   translate: var(--fx, 70px) var(--fy, 0);
 }
+/* las ventanas entran con animación y no con @starting-style: si el navegador la salta, igual quedan visibles */
+.capa[open] {
+  animation: aparece 0.34s ease;
+}
+.capa[open] .panel {
+  animation: sube 0.5s var(--sale);
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sube {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+    scale: 0.96;
+  }
+}
 .capa:not([open]) {
   opacity: 0;
 }
@@ -258,14 +277,6 @@ button:disabled {
   #form:not([hidden]) {
     opacity: 0;
     translate: var(--fx, 70px) var(--fy, 0);
-  }
-  .capa[open] {
-    opacity: 0;
-  }
-  .capa[open] .panel {
-    opacity: 0;
-    translate: 0 34px;
-    scale: 0.96;
   }
   #fin:not([hidden]) {
     opacity: 0;

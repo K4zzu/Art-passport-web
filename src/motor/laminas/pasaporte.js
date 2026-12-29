@@ -1,8 +1,9 @@
+import { nombrePais } from '@/datos/paises.js';
 import { CAJA_QR, codigo } from '@/compartir/codigo.js';
 import { numeroHoja } from '@/motor/laminas/hojas.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { cumbre, curva, entintar, papelSeguridad, trenza } from '@/motor/laminas/papel.js';
-import { fechaCorta } from '@/nucleo/fechas.js';
+import { fechaNacimiento, fechaCorta } from '@/nucleo/fechas.js';
 import { HOJA, MONO, TAU, crearLienzo, fuente } from '@/nucleo/util.js';
 
 /* ---------- otras hojas ---------- */
@@ -183,8 +184,10 @@ export function pintarDatos(c, S) {
     }
   };
   F('Nombre', 'Name', w.nombre, 442, 238, 278, 40);
-  F('Lugar de origen', 'Place of origin', w.ciudad, 442, 364, 278);
-  F('Cumpleaños', 'Birthday', (w.cumple || '').replace(/ /g, '\u00a0'), 442, 482, 278);
+  // `ciudad` y `cumple` eran texto libre: se muestran en pasaportes viejos hasta que se elija el dato nuevo
+  F('País de origen', 'Country of origin', nombrePais(w.pais) || w.ciudad, 442, 364, 278);
+  const nacimiento = fechaNacimiento(w.nacimiento) || w.cumple || '';
+  F('Fecha de nacimiento', 'Date of birth', nacimiento.replace(/ /g, '\u00a0'), 442, 482, 278);
   F('Especie favorita', 'Favourite species', fav ? fav.name : '', 442, 588, 530);
   c.strokeStyle = '#1c2f3633';
   c.lineWidth = 1;
