@@ -3,7 +3,10 @@ import { guardar, partida } from '@/nucleo/partida.js';
 import { leer, setUi, useTienda } from '@/nucleo/tienda.js';
 import { efectos } from '@/motor/audio/efectos.js';
 import { musica } from '@/motor/audio/musica.js';
+import { alternarInclinacion, ES_TACTIL, quiereInclinacion } from '@/juego/inclinacion.js';
 import { BotonIcono } from './Icono.jsx';
+
+const AJUSTES = ES_TACTIL ? 'Sonido y movimiento' : 'Música y sonido';
 
 export function BotonSonido(props) {
   const abierto = useTienda((ui) => ui.audio);
@@ -12,7 +15,7 @@ export function BotonSonido(props) {
     <BotonIcono
       icono={suena ? 'sonido' : 'silencio'}
       className="ico son"
-      nombre="Música y sonido"
+      nombre={AJUSTES}
       aria-expanded={abierto}
       onClick={() => setUi({ audio: !leer().audio })}
       {...props}
@@ -26,6 +29,28 @@ export function Interruptor({ activo, alCambiar, children, ...resto }) {
       {children}
       <i />
     </button>
+  );
+}
+
+const PROBLEMAS = {
+  negada:
+    'El permiso de movimiento está bloqueado. Cierra Safari del todo, vuelve a entrar y toca «Permitir».',
+  'sin-sensor':
+    'No llega señal del sensor. En los ajustes del sitio, permite «Sensores de movimiento», o abre la página en Chrome o Safari.',
+};
+
+function Movimiento() {
+  const activo = useTienda(quiereInclinacion);
+  const problema = useTienda((ui) => PROBLEMAS[ui.inclinacion]);
+  return (
+    <>
+      <Interruptor activo={activo} alCambiar={alternarInclinacion}>
+        Mover al inclinar
+      </Interruptor>
+      <p className="problema" role="status">
+        {activo && problema}
+      </p>
+    </>
   );
 }
 
@@ -60,7 +85,7 @@ export function PanelSonido() {
   };
 
   return (
-    <div id="audio" className="panel" role="group" aria-label="Música y sonido" hidden={!abierto}>
+    <div id="audio" className="panel" role="group" aria-label={AJUSTES} hidden={!abierto}>
       <Interruptor activo={conMusica} alCambiar={alternarMusica}>
         Música
       </Interruptor>
@@ -78,6 +103,7 @@ export function PanelSonido() {
       <Interruptor activo={conEfectos} alCambiar={alternarEfectos}>
         Efectos de sonido
       </Interruptor>
+      {ES_TACTIL && <Movimiento />}
     </div>
   );
 }

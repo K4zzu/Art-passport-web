@@ -38,7 +38,7 @@ terminal. La instalación, el modo sin conexión, el sensor de inclinación y el
 sitio publicado.
 
 Antes de publicar un cambio grande, revisa en un iPhone y en un Android: la música, pintar con un dedo, acercar
-con dos, girar el celular, inclinarlo (la escena se mueve; iOS pide permiso) y descargar una lámina.
+con dos, girar el celular, inclinarlo (la escena se mueve; iOS pide permiso y se puede apagar en el botón de sonido) y descargar una lámina.
 
 ## Cómo está organizado
 

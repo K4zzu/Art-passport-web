@@ -11,6 +11,7 @@ const NUEVA = {
   snd: true,
   mus: true,
   vol: 0.6,
+  // mov: mover la escena al inclinar el celular. Sin valor, decide el sistema
 };
 
 /* La partida en pantalla es un objeto mutable: el motor la lee en cada fotograma. */
@@ -18,10 +19,13 @@ export let partida = structuredClone(NUEVA);
 /* Mi pasaporte, apartado mientras miro el de otra persona. */
 let propia = null;
 
+/* Son de la persona que mira, no del pasaporte: acompañan al cambiar de uno a otro. */
+const preferencias = () => ({ snd: partida.snd, mus: partida.mus, vol: partida.vol, mov: partida.mov });
+
 export const esVisita = () => !!propia;
 
 export function guardar() {
-  if (propia) Object.assign(propia, { snd: partida.snd, mus: partida.mus, vol: partida.vol });
+  if (propia) Object.assign(propia, preferencias());
   try {
     localStorage.setItem(CLAVE, JSON.stringify(propia || partida));
   } catch {
@@ -43,12 +47,12 @@ export function recuperar() {
 export function visitar(otra) {
   const mia = propia || partida;
   propia = mia;
-  partida = { ...otra, snd: mia.snd, mus: mia.mus, vol: mia.vol, qn: true };
+  partida = { ...otra, ...preferencias(), qn: true };
 }
 
 /** Vuelve a mi pasaporte. Las preferencias de sonido cambiadas durante la visita se conservan. */
 export function terminarVisita() {
-  partida = Object.assign(propia, { snd: partida.snd, mus: partida.mus, vol: partida.vol });
+  partida = Object.assign(propia, preferencias());
   propia = null;
 }
 

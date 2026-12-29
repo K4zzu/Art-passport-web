@@ -429,6 +429,15 @@
 .sw[aria-checked='true'] i::after {
   translate: 18px 0;
 }
+#audio .problema {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--vino);
+}
+#audio .problema:empty {
+  display: none;
+}
 #audio label {
   font-size: 14px;
   display: block;

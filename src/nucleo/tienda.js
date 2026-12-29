@@ -20,6 +20,7 @@ let ui = {
   especie: null, // clave de la ficha abierta
   exporta: { especie: null, version: 'blanco', aviso: '' },
   audio: false,
+  inclinacion: 'apagada', // apagada | esperando | activa | negada | sin-sensor
   /* taller de colorear */
   lamina: null, // clave de la última lámina abierta
   color: -1,
