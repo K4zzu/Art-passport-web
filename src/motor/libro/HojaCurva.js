@@ -69,6 +69,10 @@ export class HojaCurva {
     this.up();
   }
   up() {
+    // con 14 hojas, casi todas están quietas en cada cuadro: solo se recalculan las que cambian
+    const estado = `${this.t},${this.base},${this.bump},${this.bend},${this.lift}`;
+    if (estado === this.estado) return;
+    this.estado = estado;
     const { s, n, rows, hz, N, th, W } = this,
       P = this.g.attributes.position.array,
       t0 = this.t,

@@ -16,12 +16,12 @@ import { pintarTapas, prepararHojas, texturaDe } from '@/motor/libro/texturas.js
 import { conectarGestos } from './gestos.js';
 import { conectarInclinacion } from './inclinacion.js';
 import { medirLienzo, redibujar, taller, vistaCompleta } from './hoja2d.js';
-import { calcularAccesos, colocarAccesos, encuadreDe, mostrar } from './navegacion.js';
+import { calcularAccesos, colocarAccesos, encuadreDe, mostrar, paradaCerca } from './navegacion.js';
 import { iniciarCronometro } from './pintar.js';
 import { cargarRetratos } from './titular.js';
 import { alCambiarEnlace, leerEnlace } from './visitas.js';
 
-const PESO_LAMINAS = 1.384; // MB sin comprimir, para la barra de carga
+const PESO_LAMINAS = 2.99; // MB sin comprimir, para la barra de carga
 const FUENTES = [
   '40px Marcellus',
   '700 30px "B612 Mono"',
@@ -59,7 +59,7 @@ let relojTamano = 0;
 function alCambiarTamano() {
   medirMargenes();
   redimensionar();
-  setUi({ vertical: esVertical() });
+  setUi({ vertical: esVertical(), pagina: paradaCerca(leer().pagina) });
   if (taller.lamina) {
     medirLienzo();
     taller.vista = vistaCompleta();
@@ -108,7 +108,7 @@ async function arrancar() {
   await respiro();
   mundo.blank = texturaPintada(0.2, (c) => c.drawImage(papelSeguridad('L'), 0, 0, HOJA.w, HOJA.h));
   mundo.inM.map = texturaPintada(0.8, pintarInstrucciones);
-  mundo.ibc.map = texturaPintada(0.6, pintarContratapa);
+  mundo.ibc.map = texturaPintada(0.8, pintarContratapa);
   pintarTapas();
   prepararHojas(0);
   redimensionar();

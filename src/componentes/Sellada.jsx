@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { NUM_LAMINAS } from '@/nucleo/util.js';
 import { LUGAR } from '@/datos/especies.js';
 import { duracion, fechaCorta, hora } from '@/nucleo/fechas.js';
 import { avanceDe, selladas } from '@/nucleo/partida.js';
@@ -11,7 +12,7 @@ import { abrirFicha, dejarSello, siguienteHoja } from '@/juego/lamina.js';
 export function Sellada() {
   const visible = useTienda((ui) => ui.vista === 'fin');
   const clave = useTienda((ui) => ui.sellada);
-  const completo = useTienda(selladas) === 12;
+  const completo = useTienda(selladas) === NUM_LAMINAS;
   const siguiente = useRef(null);
   useEffect(() => {
     if (visible) siguiente.current.focus();
@@ -30,7 +31,7 @@ export function Sellada() {
       <p className="tie">
         {fechaCorta(done).toLowerCase()}, {hora(done)} La coloreaste en {duracion(t || 1000)}.
       </p>
-      <p className="lug">{completo ? 'Las doce hojas ya tienen su sello.' : LUGAR[clave][1]}</p>
+      <p className="lug">{completo ? `Las ${NUM_LAMINAS} hojas ya tienen su sello.` : LUGAR[clave][1]}</p>
       <div className="fila">
         <button type="button" className="btn" id="sig" ref={siguiente} onClick={siguienteHoja}>
           {completo ? 'Ver mis sellos' : 'Siguiente hoja'}

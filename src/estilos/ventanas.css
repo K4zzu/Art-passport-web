@@ -148,7 +148,7 @@
 }
 #lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 42%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(132px, 42%), 1fr));
   gap: 14px;
 }
 #lista button {

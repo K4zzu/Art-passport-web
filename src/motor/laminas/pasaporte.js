@@ -4,7 +4,7 @@ import { numeroHoja } from '@/motor/laminas/hojas.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { cumbre, curva, entintar, papelSeguridad, trenza } from '@/motor/laminas/papel.js';
 import { fechaNacimiento, fechaCorta } from '@/nucleo/fechas.js';
-import { HOJA, MONO, TAU, crearLienzo, fuente } from '@/nucleo/util.js';
+import { HOJA, MONO, NUM_LAMINAS, TAU, crearLienzo, fuente } from '@/nucleo/util.js';
 
 /* ---------- otras hojas ---------- */
 function parrafo(c, t, x, y, w, lh) {
@@ -202,22 +202,22 @@ export function pintarDatos(c, S) {
   c.fillText('Hojas selladas', 78, 872);
   c.fillStyle = ink;
   c.font = `700 31px ${MONO}`;
-  c.fillText(`${String(dn).padStart(2, '0')}/12`, 78, 913);
+  c.fillText(`${String(dn).padStart(2, '0')}/${NUM_LAMINAS}`, 78, 913);
   LAMINAS.forEach((L, i) => {
-    const x = 258 + i * 60,
-      y = 896,
+    const x = 262 + (i % 13) * 54,
+      y = 872 + ((i / 13) | 0) * 50,
       ok = S.lv[L.key]?.done;
     c.strokeStyle = ok ? '#17614f' : '#4c6a7070';
     c.lineWidth = ok ? 1.1 : 0.9;
     if (ok) {
       c.fillStyle = '#17614f24';
       c.beginPath();
-      c.arc(x, y, 23, 0, TAU);
+      c.arc(x, y, 21, 0, TAU);
       c.fill();
-      trenza(c, x, y, 20, 4, 14, 4, 0, TAU);
+      trenza(c, x, y, 18.5, 3.5, 14, 4, 0, TAU);
     } else {
       c.beginPath();
-      c.arc(x, y, 22, 0, TAU);
+      c.arc(x, y, 20, 0, TAU);
       c.stroke();
     }
     c.fillStyle = ok ? '#17614f' : '#4c6a70';
@@ -353,32 +353,57 @@ export function pintarInstrucciones(c) {
   }
 }
 
+/* solapa final: primero de quién fue la idea; debajo, en pequeño, los créditos de las fotos */
 export function pintarContratapa(c) {
   guarda(c);
-  const O = LAMINAS.find((L) => L.key === 'colibri').vig;
-  c.drawImage(entintar(O, 560, (560 * O.height) / O.width, ['#f0cd7c', '#d9a74a']), 270, 260);
-  c.fillStyle = '#f0cd7c';
+  const W = HOJA.w,
+    M = W / 2,
+    O = LAMINAS.find((L) => L.key === 'colibri').vig,
+    oro = (y0, y1) => {
+      const g = c.createLinearGradient(0, y0, W, y1);
+      g.addColorStop(0, '#f6dc97');
+      g.addColorStop(0.5, '#e3b557');
+      g.addColorStop(1, '#f3d488');
+      return g;
+    };
+  c.drawImage(entintar(O, 400, (400 * O.height) / O.width, ['#f0cd7c', '#d9a74a']), M - 200, 130);
+  // medallón de guilloché alrededor del nombre
+  c.save();
+  c.fillStyle = '#5c0f29b8';
+  c.beginPath();
+  c.ellipse(M, 850, 470, 250, 0, 0, TAU);
+  c.fill();
+  c.translate(M, 850);
+  c.scale(1, 0.54);
+  c.strokeStyle = '#e9bf5b70';
+  c.lineWidth = 1.1;
+  trenza(c, 0, 0, 452, 22, 48, 7, 0, TAU);
+  c.strokeStyle = '#e9bf5bb0';
+  c.lineWidth = 1.6;
+  trenza(c, 0, 0, 418, 5, 90, 2, 0, TAU);
+  c.restore();
   c.textAlign = 'center';
-  c.font = '62px Marcellus,serif';
-  c.fillText('Buen viaje', HOJA.w / 2, 960);
+  c.textBaseline = 'alphabetic';
+  c.fillStyle = '#f7e3c4';
+  c.font = 'italic 400 38px Figtree,sans-serif';
+  c.fillText('Idea original de', M, 768);
+  c.fillStyle = oro(780, 960);
+  c.font = '82px Marcellus,serif';
+  c.fillText('Andrea Catalina', M, 862);
+  c.fillText('Arenas Quesada', M, 952);
+  c.fillStyle = '#f0cd7c';
+  c.font = '34px Marcellus,serif';
+  c.fillText('Fotografías de referencia', M, 1206);
   c.fillStyle = '#f1d5cb';
-  c.font = '400 27px Figtree,sans-serif';
-  let y = parrafo(
-    c,
+  c.font = '400 24px Figtree,sans-serif';
+  let y = 1250;
+  for (const t of [
     'Láminas hechas a partir de fotografías de uso libre, casi todas CC0 o de dominio público, de Wikimedia Commons.',
-    HOJA.w / 2,
-    1040,
-    760,
-    40,
-  );
-  parrafo(
-    c,
-    'Café: Brian Smith, American Bird Conservancy, vía U.S. Fish and Wildlife Service, CC BY 2.0, adaptada.',
-    HOJA.w / 2,
-    y + 16,
-    760,
-    40,
-  );
+    'Café: Brian Smith, American Bird Conservancy, vía U.S. Fish and Wildlife Service, CC BY 2.0.',
+    'Rana dardo dorada: Holger Krisp, CC BY 3.0. Gallito de roca: Jerry Thompson, CC BY 2.0.',
+    'Las tres fueron adaptadas a dibujo. Licencias: creativecommons.org/licenses/by/2.0 y /by/3.0.',
+  ])
+    y = parrafo(c, t, M, y, 840, 32) + 7;
   c.textAlign = 'left';
 }
 

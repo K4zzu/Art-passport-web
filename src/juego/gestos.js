@@ -1,5 +1,5 @@
 /** Dedos, ratón y teclado: hojear el libro en 3D y pintar, mover o acercar la lámina. */
-import { clamp, curvas, lerp } from '@/nucleo/util.js';
+import { clamp, curvas, lerp, ULTIMA } from '@/nucleo/util.js';
 import { esVisita } from '@/nucleo/partida.js';
 import { esVertical } from '@/nucleo/pantalla.js';
 import { refs } from '@/nucleo/refs.js';
@@ -10,11 +10,20 @@ import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { animar } from '@/motor/libro/animacion.js';
 import { aMesa } from '@/motor/libro/camara.js';
 import { acomodarHojas } from '@/motor/libro/escena.js';
-import { mundo } from '@/motor/libro/mundo.js';
+import { mundo, NUM_HOJAS } from '@/motor/libro/mundo.js';
 import { prepararHojas } from '@/motor/libro/texturas.js';
 import { hayInclinacion } from './inclinacion.js';
 import { abrirLamina, salirDeLamina } from './lamina.js';
-import { abrirLibro, avanzar, cerrarLibro, editarDatos, irA, pliegoDe, ULTIMA } from './navegacion.js';
+import {
+  abrirLibro,
+  avanzar,
+  cerrarLibro,
+  editarDatos,
+  irA,
+  pliegoDe,
+  primeraParada,
+  ultimaParada,
+} from './navegacion.js';
 import { acercarEn, acotar, redibujar, taller } from './hoja2d.js';
 import { cerrarTrazo, deshacer, elegirColor, empezarTrazo, hayTrazo, pintarEn } from './pintar.js';
 
@@ -190,7 +199,7 @@ function moverEnLibro(e) {
   if (esVertical()) return;
   if (!d.hoja && Math.abs(dx) > 9 && Math.abs(d.mesaZ) < 0.8) {
     const n = pliegoDe(pagina);
-    if (dx < 0 && d.mesaX > 0 && n < 8) [d.hoja, d.dir] = [mundo.leaf[n], 1];
+    if (dx < 0 && d.mesaX > 0 && n <= NUM_HOJAS) [d.hoja, d.dir] = [mundo.leaf[n], 1];
     else if (dx > 0 && d.mesaX < 0 && n > 1) [d.hoja, d.dir] = [mundo.leaf[n - 1], -1];
     if (d.hoja) {
       resaltar(null);
@@ -218,7 +227,7 @@ function soltarEnLibro(e) {
     const n = pliegoDe(pagina);
     const k = d.dir > 0 ? (pasa ? n + 1 : n) : pasa ? n : n - 1;
     if (k === 0) return cerrarLibro();
-    return irA(k === 1 ? 1 : k === 8 ? ULTIMA : (k - 1) * 2, 650);
+    return irA(k === 1 ? 1 : k === NUM_HOJAS + 1 ? ULTIMA : (k - 1) * 2, 650);
   }
   if (e.type === 'pointercancel') return;
   const dx = e.clientX - d.x0;
@@ -253,8 +262,8 @@ function tecla(e) {
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (modo === 'libro') {
     const { pagina } = leer();
-    if (e.key === 'ArrowRight' && pagina < ULTIMA) avanzar(1);
-    if (e.key === 'ArrowLeft' && pagina > 1) avanzar(-1);
+    if (e.key === 'ArrowRight' && pagina < ultimaParada()) avanzar(1);
+    if (e.key === 'ArrowLeft' && pagina > primeraParada()) avanzar(-1);
   }
   if (modo === 'color') {
     if (e.key === ' ' && e.target === document.body) {

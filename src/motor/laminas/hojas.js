@@ -10,7 +10,7 @@ import {
   trenza,
 } from '@/motor/laminas/papel.js';
 import { LADO_SELLO, posicionSello, selloDe } from '@/motor/laminas/sellos.js';
-import { AREA, HOJA, MONO, TAU, clamp, fuente, ladoDe } from '@/nucleo/util.js';
+import { AREA, HOJA, MONO, TAU, ULTIMA, clamp, fuente, ladoDe } from '@/nucleo/util.js';
 
 export function cajaVineta(L) {
   const a = L.vig ? L.vig.width / L.vig.height : 1,
@@ -189,6 +189,7 @@ export function pintarPie(c, L) {
   c.lineWidth = 10;
   c.fillStyle = '#17383a';
   c.font = '58px Marcellus,serif';
+  c.font = `${Math.min(58, (58 * 474) / c.measureText(L.name).width)}px Marcellus,serif`;
   c.strokeText(L.name, 104, 1456);
   c.fillText(L.name, 104, 1456);
   c.font = 'italic 400 26px Figtree,sans-serif';
@@ -218,28 +219,32 @@ export function pintarSellos(c, S) {
   c.fillStyle = '#7d9296';
   c.fillText('Stamps', 352, 104);
   LAMINAS.forEach((L, i) => {
-    const x = 264 + (i % 3) * 300,
-      y = 330 + ((i / 3) | 0) * 330,
+    const x = 218 + (i % 4) * 236,
+      y = 250 + ((i / 4) | 0) * 196,
       st = S.lv[L.key];
     if (st?.done) {
       c.save();
       c.translate(x, y);
       c.rotate(posicionSello(L)[2] * 0.7);
-      c.drawImage(selloDe(L, st), -146, -146, 292, 292);
+      c.drawImage(selloDe(L, st), -100, -100, 200, 200);
       c.restore();
     } else {
       c.strokeStyle = '#34597f66';
       c.lineWidth = 0.9;
-      trenza(c, x, y, 112, 9, 40, 3, 0, TAU);
+      trenza(c, x, y, 80, 7, 32, 3, 0, TAU);
       c.fillStyle = '#3c5a60';
       c.textAlign = 'center';
-      c.font = '27px Marcellus,serif';
-      const n = L.name.split(' ');
-      n.length > 2
-        ? (c.fillText(n.slice(0, -1).join(' '), x, y - 8), c.fillText(n[n.length - 1], x, y + 26))
-        : n.forEach((t, q) => c.fillText(t, x, y + 9 + (q - (n.length - 1) / 2) * 32));
+      c.font = '22px Marcellus,serif';
+      // reparte el nombre en renglones que quepan dentro del círculo
+      const n = [];
+      for (const p of L.name.split(' ')) {
+        const junto = n.length ? `${n.at(-1)} ${p}` : '';
+        if (junto && c.measureText(junto).width < 128) n[n.length - 1] = junto;
+        else n.push(p);
+      }
+      n.forEach((t, q) => c.fillText(t, x, y + 7 + (q - (n.length - 1) / 2) * 25));
       c.textAlign = 'left';
     }
   });
-  numeroHoja(c, 14);
+  numeroHoja(c, ULTIMA);
 }

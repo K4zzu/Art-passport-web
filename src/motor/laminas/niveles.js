@@ -45,6 +45,18 @@ function cajaDe(d) {
   return [a, b, c, e];
 }
 
+/** Calcula una propiedad la primera vez que se usa: son miles de zonas y casi nunca se ven todas. */
+function alPedir(objeto, nombre, calcular) {
+  Object.defineProperty(objeto, nombre, {
+    configurable: true,
+    get() {
+      const value = calcular();
+      Object.defineProperty(objeto, nombre, { value });
+      return value;
+    },
+  });
+}
+
 export async function cargarLaminas(onP) {
   const r = await fetch(LAMINAS_URL);
   if (!r.ok) throw new Error('No se pudieron traer las láminas: ' + r.status);
@@ -63,24 +75,24 @@ export async function cargarLaminas(onP) {
     L.i = i;
     L.pg = i + 2;
     for (const g of L.regions) {
-      g.p = aTrazo(g.d);
-      g.b = cajaDe(g.d);
+      alPedir(g, 'p', () => aTrazo(g.d));
+      alPedir(g, 'b', () => cajaDe(g.d));
     }
-    L.hp = aTrazo(L.heavy);
-    for (const k of L.inks) k.p = aTrazo(k.d);
+    alPedir(L, 'hp', () => aTrazo(L.heavy));
+    for (const k of L.inks) alPedir(k, 'p', () => aTrazo(k.d));
     L.n = L.regions.length;
     L.need = L.pal.map((_, c) => L.regions.filter((g) => g.c === c).length);
   });
   await Promise.all(
     LAMINAS.map(
       (L) =>
-        new Promise((ok) => {
+        new Promise((ok, no) => {
           const m = new Image();
           m.onload = () => {
             L.vig = m;
             ok();
           };
-          m.onerror = ok;
+          m.onerror = () => no(new Error('No se pudo traer el grabado: ' + L.key));
           m.src = VINETAS_URL[L.key];
         }),
     ),

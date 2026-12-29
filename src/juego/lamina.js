@@ -1,6 +1,6 @@
 /** Entrar a una lámina, salir de ella y sellarla: las transiciones entre el libro 3D y la hoja plana. */
 import { ALTO_HOJA, mundo } from '@/motor/libro/mundo.js';
-import { HOJA, MENOS_MOVIMIENTO, clamp, curvas, ladoDe, lerp } from '@/nucleo/util.js';
+import { HOJA, MENOS_MOVIMIENTO, clamp, curvas, ladoDe, lerp, ULTIMA } from '@/nucleo/util.js';
 import { avanceDe, esVisita, fraccion, guardar } from '@/nucleo/partida.js';
 import { esVertical, util } from '@/nucleo/pantalla.js';
 import { refs } from '@/nucleo/refs.js';
@@ -13,7 +13,7 @@ import { aplicarCamara, encuadrar, moverCamara } from '@/motor/libro/camara.js';
 import { animarSello } from '@/motor/libro/sello.js';
 import { pintarHoja, texturas } from '@/motor/libro/texturas.js';
 import { iniciarVuelo, posarVuelo, terminarVuelo } from '@/motor/libro/vuelo.js';
-import { calcularAccesos, encuadreDe, irA, mostrar, ULTIMA } from './navegacion.js';
+import { calcularAccesos, encuadreDe, irA, mostrar } from './navegacion.js';
 import { dibujarHoja, medirLienzo, mezclarVista, redibujar, taller, vistaCompleta } from './hoja2d.js';
 import { avisarTexto, cerrarTrazo, elegirColor, faltan, huboGesto, ocultarDato } from './pintar.js';
 import { soltarGestos } from './gestos.js';

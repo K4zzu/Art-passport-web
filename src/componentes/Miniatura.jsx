@@ -4,9 +4,9 @@ import { avanceDe, partida } from '@/nucleo/partida.js';
 import { dibujarArte } from '@/motor/laminas/dibujo.js';
 import { pintarSellos } from '@/motor/laminas/hojas.js';
 import { entintar, TINTES_VINETA, tintaDe } from '@/motor/laminas/papel.js';
-import { pintarDatos } from '@/motor/laminas/pasaporte.js';
+import { pintarContratapa, pintarDatos, pintarInstrucciones } from '@/motor/laminas/pasaporte.js';
 
-/** Lienzo que se pinta solo cuando entra en pantalla: en el celular no se dibujan 14 láminas de una vez. */
+/** Lienzo que se pinta solo cuando entra en pantalla: en el celular no se dibujan 30 láminas de una vez. */
 export function Miniatura({ ancho, alto, pintar }) {
   const lienzo = useRef(null);
   useEffect(() => {
@@ -51,7 +51,13 @@ export const pintarIndice = (lamina) => (c) => {
   });
 };
 
+const HOJAS = {
+  instrucciones: pintarInstrucciones,
+  datos: (c) => pintarDatos(c, partida),
+  sellos: (c) => pintarSellos(c, partida),
+  creditos: pintarContratapa,
+};
 export const pintarHojaChica = (cual) => (c) => {
   c.scale(300 / HOJA.w, 390 / HOJA.h);
-  (cual === 'datos' ? pintarDatos : pintarSellos)(c, partida);
+  HOJAS[cual](c);
 };

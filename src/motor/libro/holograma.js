@@ -77,8 +77,8 @@ export function crearHolograma(side) {
     );
   b.restore();
   // 2. especies en trama regular, como el escudo repetido de un laminado
-  const E1 = ['condor', 'orquidea', 'colibri', 'frailejon'],
-    E2 = ['mariposas', 'anturios', 'titi', 'iguana'],
+  const E1 = ['condor', 'orquidea', 'jaguar', 'colibri', 'palma', 'rana'],
+    E2 = ['mariposas', 'guacamaya', 'titi', 'tucan', 'flamenco', 'anturios'],
     kx = X(D ? 128 : 300),
     ky = D ? 606 : 352,
     R = D ? 104 : 196;
@@ -102,7 +102,7 @@ export function crearHolograma(side) {
       p.beginPath();
       p.arc(X0, y, 74, 0, TAU);
       p.fill();
-      bicho(c, (n % 2 ? E2 : E1)[(i + j * 2) % 4], X0, y, z, o);
+      bicho(c, (n % 2 ? E2 : E1)[(i + j * 2) % 6], X0, y, z, o);
       c.globalAlpha = o * 0.8;
       c.lineWidth = 1.3;
       for (const q of [70, 74]) {

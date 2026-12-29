@@ -1,13 +1,14 @@
+import { NUM_LAMINAS } from '@/nucleo/util.js';
 import { empezadas, esVisita, partida, selladas } from '@/nucleo/partida.js';
 import { useTienda } from '@/nucleo/tienda.js';
 import { entrarAlPasaporte } from '@/juego/gestos.js';
 import { volverAlMio } from '@/juego/visitas.js';
 
 function avanceVisita(sellos, enCurso) {
-  if (sellos === 12) return 'Pasaporte completo: las doce hojas ya tienen su sello.';
+  if (sellos === NUM_LAMINAS) return `Pasaporte completo: las ${NUM_LAMINAS} hojas ya tienen su sello.`;
   if (!sellos && !enCurso) return 'Todavía no ha coloreado ninguna hoja.';
   const partes = [];
-  if (sellos) partes.push(`${sellos} de 12 hojas selladas`);
+  if (sellos) partes.push(`${sellos} de ${NUM_LAMINAS} hojas selladas`);
   if (enCurso) partes.push(enCurso === 1 ? '1 hoja empezada' : `${enCurso} hojas empezadas`);
   return `Lleva ${partes.join(' y ')}. Ábrelo y mira sus láminas.`;
 }
@@ -28,8 +29,7 @@ function textos({ nombre, visita, sellos, enCurso, error }) {
     };
   return {
     titulo: 'Pasaporte para colorear',
-    parrafo:
-      'Doce hojas con la fauna y la flora de Colombia. Elige una especie, coloréala por números y recibe su sello.',
+    parrafo: `${NUM_LAMINAS} hojas con la fauna y la flora de Colombia. Elige una especie, coloréala por números y recibe su sello.`,
     boton: nombre ? 'Abrir mi pasaporte' : 'Abrir',
   };
 }

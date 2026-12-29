@@ -1,3 +1,4 @@
+import { NUM_LAMINAS } from '@/nucleo/util.js';
 import { avanceDe } from '@/nucleo/partida.js';
 import { useTienda } from '@/nucleo/tienda.js';
 import { lienzoCarta } from '@/motor/laminas/exportar.js';
@@ -44,7 +45,7 @@ export function Descargar() {
       </div>
       <div className="fila">
         <button type="button" className="txt" onClick={descargarCuaderno}>
-          Cuaderno completo: las 12 láminas en blanco (PDF)
+          Cuaderno completo: las {NUM_LAMINAS} láminas en blanco (PDF)
         </button>
       </div>
       <p className="mensaje" role="status">

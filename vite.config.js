@@ -33,6 +33,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        maximumFileSizeToCacheInBytes: 5e6, // las láminas pesan 3 MB sin comprimir
         globPatterns: ['**/*.{js,css,html,json,webp}', '**/*-latin-*.woff2'],
         globIgnores: ['**/*-latin-ext-*'],
         runtimeCaching: [

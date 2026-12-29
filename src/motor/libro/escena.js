@@ -318,7 +318,7 @@ export function pasarHojas(k) {
   return Promise.all(
     o.map(([l, g], n) => {
       const a = l.t,
-        D = n * (many ? 95 : 0);
+        D = n * (many ? Math.min(95, 700 / o.length) : 0);
       if (!MENOS_MOVIMIENTO) setTimeout(() => efectos.flip(l === L[0]), D);
       l.lift = 0;
       return animar(

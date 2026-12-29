@@ -38,7 +38,7 @@ const ejemplo = (cambios = {}) => ({
       L.key,
       i === 0
         ? { open: 1, f: '1'.repeat(L.n), done: fecha, t: 1101000 }
-        : { open: 1, f: alAzar(L.n, i / 13, i + 1), done: 0, t: 5000 },
+        : { open: 1, f: alAzar(L.n, i / 27, i + 1), done: 0, t: 5000 },
     ]),
   ),
   ...cambios,
@@ -66,6 +66,17 @@ describe('compartir el pasaporte', () => {
 
   it('conserva el sello con su fecha y su tiempo exacto', () => {
     expect(idaYVuelta(ejemplo()).lv.oso).toMatchObject({ done: fecha, t: 1101000 });
+  });
+
+  it('sirve con las 26 selladas, el mismo día o en días distintos', () => {
+    const lv = Object.fromEntries(
+      LAMINAS.map((L, i) => [
+        L.key,
+        { open: 1, f: '1'.repeat(L.n), done: fecha + (i >> 1) * 864e5, t: 6e4 * i },
+      ]),
+    );
+    const vuelta = idaYVuelta(ejemplo({ lv })).lv;
+    for (const L of LAMINAS) expect(vuelta[L.key]).toEqual(lv[L.key]);
   });
 
   it('una lámina sin tocar sigue sin tocar', () => {
@@ -111,7 +122,7 @@ describe('compartir el pasaporte', () => {
     for (const letra of [1, 14, 1]) poner(letra, 6);
     poner(11, 4);
     poner(122, 12);
-    LAMINAS.forEach((_, i) => {
+    LAMINAS.slice(0, 12).forEach((_, i) => {
       poner(i === 0 ? 1 : 0, 1);
       if (i) poner(i === 1 ? 37 : 0, 7);
       else
@@ -133,6 +144,6 @@ describe('compartir el pasaporte', () => {
   it('cabe en un QR incluso con todo a medias, y el enlace apunta al sitio publicado', () => {
     expect(enlaceDe(ejemplo())).toMatch(/^https:\/\/ejemplo\.test\/pasaporte\/#p-[0-9A-V]+$/);
     const lado = matrizQR(ejemplo()).length;
-    expect(lado).toBeLessThan(90);
+    expect(lado).toBeLessThan(100);
   });
 });

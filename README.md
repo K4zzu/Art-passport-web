@@ -1,6 +1,6 @@
 # Pasaporte para colorear
 
-Un pasaporte de recuerdo en 3D con doce láminas de fauna y flora de Colombia para colorear por números.
+Un pasaporte de recuerdo en 3D con 26 láminas de fauna y flora de Colombia para colorear por números.
 Hecho con React, Vite, JavaScript y three.js. Funciona en celular (Android e iOS) y computador, se puede
 instalar y abre sin conexión.
 
@@ -62,7 +62,8 @@ compartir. La foto, la fecha de nacimiento y el país de origen nunca van.
 
 El formato del enlace tiene versión (`src/compartir/codigo.js`). Si lo cambias, sube `VERSION` y conserva la lectura
 de las anteriores: hay enlaces y QR impresos por ahí. Tampoco cambies el orden de los colores ni de las zonas en
-`laminas.json`.
+`laminas.json`; las láminas nuevas van al final, con su grabado en `assets/vinetas`, su ficha en
+`datos/especies.js` y el nuevo total en `NUM_LAMINAS`, que debe ser par.
 
 three.js está fijado en 0.158 porque el holograma y la brisa modifican sus shaders internos: si lo actualizas,
 revisa los `onBeforeCompile`.
@@ -70,6 +71,10 @@ revisa los `onBeforeCompile`.
 ## Créditos
 
 Las láminas parten de fotografías de uso libre de Wikimedia Commons, casi todas CC0 o de dominio público.
-Café: Brian Smith, American Bird Conservancy, vía U.S. Fish and Wildlife Service, CC BY 2.0, adaptada.
+
+- Idea original: Andrea Catalina Arenas Quesada.
+- Café: Brian Smith, American Bird Conservancy, vía U.S. Fish and Wildlife Service, CC BY 2.0, adaptada.
+- Rana dardo dorada: Holger Krisp, CC BY 3.0, adaptada.
+- Gallito de roca: Jerry Thompson, CC BY 2.0, adaptada.
 
 Es un recuerdo para jugar. No es un documento oficial ni sirve para viajar.

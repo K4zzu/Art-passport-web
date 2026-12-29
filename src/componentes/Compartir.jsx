@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { NUM_LAMINAS } from '@/nucleo/util.js';
 import { enlaceDe, matrizQR } from '@/compartir/codigo.js';
 import { conFirmaEnQR, conNombreEnQR, empezadas, esVisita, partida, selladas } from '@/nucleo/partida.js';
 import { useTienda } from '@/nucleo/tienda.js';
@@ -27,8 +28,9 @@ function CodigoQR({ matriz }) {
 }
 
 function resumenDe(sellos, enCurso) {
-  if (sellos === 12) return 'Las doce hojas selladas';
-  const hechas = sellos === 1 ? '1 hoja sellada de 12' : `${sellos} hojas selladas de 12`;
+  if (sellos === NUM_LAMINAS) return `Las ${NUM_LAMINAS} hojas selladas`;
+  const hechas =
+    sellos === 1 ? `1 hoja sellada de ${NUM_LAMINAS}` : `${sellos} hojas selladas de ${NUM_LAMINAS}`;
   if (!enCurso) return hechas;
   return `${hechas} y ${enCurso} ${enCurso === 1 ? 'empezada' : 'empezadas'}`;
 }

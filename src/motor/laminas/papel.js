@@ -1,4 +1,4 @@
-import { HOJA, PANTALLA_CHICA, TAU, crearLienzo, fuente } from '@/nucleo/util.js';
+import { HOJA, PANTALLA_CHICA, TAU, crearLienzo, fuente, ULTIMA } from '@/nucleo/util.js';
 
 /* ---------- papel de seguridad: líneas finas, relieve de cordillera y guilloché ---------- */
 const cachePapel = {};
@@ -170,7 +170,7 @@ export function papelSeguridad(side, v = 0, o = 0) {
   return (cachePapel[id] = cv);
 }
 
-export const tintaDe = (pg) => (pg === 1 || pg === 14 ? 0 : Math.floor(pg / 2) % 3);
+export const tintaDe = (pg) => (pg === 1 || pg === ULTIMA ? 0 : Math.floor(pg / 2) % 3);
 
 export function entintar(img, w, h, stops) {
   const cv = crearLienzo(w, h),

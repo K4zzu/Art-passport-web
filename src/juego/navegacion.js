@@ -1,6 +1,6 @@
 /** Abrir, hojear y cerrar el pasaporte: encuadres de cámara y botones anclados a las hojas. */
 import { CAJA_QR, cifrar } from '@/compartir/codigo.js';
-import { ladoDe, clamp, HOJA } from '@/nucleo/util.js';
+import { ladoDe, clamp, HOJA, ULTIMA } from '@/nucleo/util.js';
 import { avanceDe, esVisita, fraccion, partida, porcentaje } from '@/nucleo/partida.js';
 import { esVertical, util } from '@/nucleo/pantalla.js';
 import { refs } from '@/nucleo/refs.js';
@@ -9,14 +9,19 @@ import { cajaVineta } from '@/motor/laminas/hojas.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { aPantalla, encuadrar, moverCamara } from '@/motor/libro/camara.js';
 import { pasarHojas } from '@/motor/libro/escena.js';
-import { ALTO_HOJA, mundo } from '@/motor/libro/mundo.js';
+import { ALTO_HOJA, mundo, NUM_HOJAS } from '@/motor/libro/mundo.js';
 import { pintarHoja, pintarTapas, prepararHojas, texturas } from '@/motor/libro/texturas.js';
 
-export const ULTIMA = 14;
 /** Página izquierda del pliego donde está `p`. */
 const izquierdaDe = (p) => Math.floor(p / 2) * 2;
 /** Cuántas hojas hay pasadas (tapa incluida) cuando se ve la página `p`. */
-export const pliegoDe = (p) => (p <= 1 ? 1 : p >= ULTIMA ? 8 : Math.floor(p / 2) + 1);
+export const pliegoDe = (p) => (p <= 1 ? 1 : p >= ULTIMA ? NUM_HOJAS + 1 : Math.floor(p / 2) + 1);
+
+/* En vertical se ve una sola cara, así que las solapas de las tapas son paradas propias.
+   En horizontal ya se ven junto a la primera y la última hoja. */
+export const primeraParada = () => (esVertical() ? 0 : 1);
+export const ultimaParada = () => (esVertical() ? ULTIMA + 1 : ULTIMA);
+export const paradaCerca = (p) => clamp(p, primeraParada(), ultimaParada());
 
 /** Encuadre de cámara que corresponde a un modo. */
 export function encuadreDe(modo) {
@@ -137,7 +142,7 @@ export function datosAlDia(forzar = false) {
 
 export async function irA(p, ms = 1000) {
   if (leer().ocupado) return;
-  p = clamp(p, 1, ULTIMA);
+  p = paradaCerca(p);
   setUi({ ocupado: true, pagina: p });
   if (p < 4) datosAlDia();
   prepararHojas(p);

@@ -1,5 +1,10 @@
 export const PANTALLA_CHICA = Math.min(innerWidth, innerHeight) < 600;
 
+/* El pasaporte: la hoja 1 son los datos; de la 2 en adelante, las especies; ULTIMA, los sellos.
+   Las solapas interiores de las tapas son la 0 y la ULTIMA + 1. */
+export const NUM_LAMINAS = 26;
+export const ULTIMA = NUM_LAMINAS + 2;
+
 /* Láminas: datos, dibujo por números, texturas de las hojas, sellos y exportación */
 export const HOJA = { w: 1100, h: 1562 };
 

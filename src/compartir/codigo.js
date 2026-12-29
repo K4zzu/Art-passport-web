@@ -11,6 +11,7 @@ import { clamp } from '@/nucleo/util.js';
  */
 const ENLACE = location.origin + location.pathname.replace(/index\.html$/, '');
 const VERSION = 2;
+const LAMINAS_V1 = 12; // las que tenía el pasaporte cuando se hicieron esos enlaces
 
 /* Las letras nuevas van siempre al final: el orden es parte del formato. */
 const LETRAS = " abcdefghijklmnopqrstuvwxyzáéíóúüñ-'.0123456789çãõâêôàèäö";
@@ -84,28 +85,33 @@ function leerZonas(r, L) {
   return f.join('');
 }
 
-function escribirLamina(poner, L, avance) {
+/** `dia0` recuerda el día del último sello: varias láminas selladas el mismo día no lo repiten. */
+function escribirLamina(poner, L, avance, dia0) {
   poner(avance?.done ? 1 : 0, 1);
   if (avance?.done) {
     const d = new Date(avance.done);
+    const hoy = dia(avance.done);
     const segundos = Math.round((avance.t || 0) / 1000);
     const largo = segundos >= 1024;
-    poner(dia(avance.done), 12);
+    poner(hoy === dia0 ? 1 : 0, 1);
+    if (hoy !== dia0) poner(hoy, 12);
     poner(d.getHours() * 60 + d.getMinutes(), 11);
     poner(largo ? 1 : 0, 1);
     poner(segundos, largo ? 18 : 10);
-    return;
+    return hoy;
   }
   const empezada = avance?.f?.length === L.n && avance.f.includes('1');
   poner(empezada ? 1 : 0, 1);
   if (empezada) escribirZonas(poner, L, avance.f);
+  return dia0;
 }
-function leerLamina(r, L) {
+function leerLamina(r, L, dia0) {
   if (r(1)) {
-    const done = fecha(r(12), Math.min(1439, r(11)));
-    return { open: 1, f: '1'.repeat(L.n), done, t: r(r(1) ? 18 : 10) * 1000 };
+    const hoy = r(1) ? dia0 : r(12);
+    const done = fecha(hoy, Math.min(1439, r(11)));
+    return [{ open: 1, f: '1'.repeat(L.n), done, t: r(r(1) ? 18 : 10) * 1000 }, hoy];
   }
-  return r(1) ? { ...vacia(L), open: 1, f: leerZonas(r, L) } : vacia(L);
+  return [r(1) ? { ...vacia(L), open: 1, f: leerZonas(r, L) } : vacia(L), dia0];
 }
 
 /** Los enlaces de la versión 1 solo traían el porcentaje: no se sabe qué zonas eran, pero la cifra sí coincide. */
@@ -129,9 +135,11 @@ export function cifrar({ who, lv, qn, qf }) {
   const { poner, texto } = escritor();
   poner(VERSION, 3);
   escribirNombre(poner, qn === false ? '' : who.nombre);
-  poner(LAMINAS.findIndex((l) => l.key === who.fav) + 1, 4);
+  poner(LAMINAS.findIndex((l) => l.key === who.fav) + 1, 6);
   poner(who.fecha ? dia(who.fecha) : 0, 12);
-  for (const L of LAMINAS) escribirLamina(poner, L, lv[L.key]);
+  poner(LAMINAS.length, 6);
+  let dia0 = -1;
+  for (const L of LAMINAS) dia0 = escribirLamina(poner, L, lv[L.key], dia0);
   const firma = qf === false ? null : who.trazos;
   poner(firma ? 1 : 0, 1);
   if (firma) escribirTrazos(poner, firma);
@@ -148,10 +156,16 @@ export function abrir(hash) {
     if (version !== 1 && version !== VERSION) return null;
     const vieja = version === 1;
     const nombre = vieja ? leerNombreV1(r) : leerNombre(r);
-    const fav = LAMINAS[r(4) - 1]?.key ?? '';
+    const fav = LAMINAS[r(vieja ? 4 : 6) - 1]?.key ?? '';
     const expedido = r(12);
     const lv = {};
-    for (const L of LAMINAS) lv[L.key] = (vieja ? leerLaminaV1 : leerLamina)(r, L);
+    const cuantas = vieja ? LAMINAS_V1 : r(6);
+    if (cuantas > LAMINAS.length) return null; // viene de una versión más nueva que esta
+    let dia0 = 0;
+    for (const L of LAMINAS.slice(0, cuantas)) {
+      if (vieja) lv[L.key] = leerLaminaV1(r, L);
+      else [lv[L.key], dia0] = leerLamina(r, L, dia0);
+    }
     const trazos = !vieja && r(1) ? leerTrazos(r) : null;
     const who = { nombre, fav, trazos, fecha: expedido ? fecha(expedido) : 0 };
     return { who: { pais: '', nacimiento: '', foto: '', firma: '', ...who }, lv };

@@ -1,8 +1,16 @@
 import { useLayoutEffect } from 'react';
+import { ULTIMA } from '@/nucleo/util.js';
 import { esVisita } from '@/nucleo/partida.js';
 import { anotar } from '@/nucleo/refs.js';
 import { setUi, useTienda } from '@/nucleo/tienda.js';
-import { avanzar, cerrarLibro, colocarAccesos, editarDatos, ULTIMA } from '@/juego/navegacion.js';
+import {
+  avanzar,
+  cerrarLibro,
+  colocarAccesos,
+  editarDatos,
+  primeraParada,
+  ultimaParada,
+} from '@/juego/navegacion.js';
 import { abrirFicha, abrirLamina } from '@/juego/lamina.js';
 import { abrirCompartir, volverAlMio } from '@/juego/visitas.js';
 import { BotonIcono } from './Icono.jsx';
@@ -41,11 +49,13 @@ function Acceso({ lado }) {
 }
 
 function rotulo(pagina, vertical, visita) {
-  if (pagina <= 1) return visita ? 'Sus datos' : 'Mis datos';
-  if (pagina >= ULTIMA) return visita ? 'Sus sellos' : 'Mis sellos';
-  if (vertical) return `Hoja ${pagina} de 13`;
+  if (pagina < 1) return 'Solapa interior';
+  if (pagina > ULTIMA) return 'Solapa final';
+  if (pagina === 1) return visita ? 'Sus datos' : 'Mis datos';
+  if (pagina === ULTIMA) return visita ? 'Sus sellos' : 'Mis sellos';
+  if (vertical) return `Hoja ${pagina} de ${ULTIMA - 1}`;
   const a = Math.floor(pagina / 2) * 2;
-  return `Hojas ${a} y ${a + 1} de 13`;
+  return `Hojas ${a} y ${a + 1} de ${ULTIMA - 1}`;
 }
 
 export function Libro() {
@@ -92,7 +102,7 @@ export function Libro() {
           icono="atras"
           id="prev"
           nombre="Hoja anterior"
-          disabled={pagina <= 1}
+          disabled={pagina <= primeraParada()}
           onClick={() => avanzar(-1)}
         />
         <button
@@ -108,7 +118,7 @@ export function Libro() {
           icono="adelante"
           id="next"
           nombre="Hoja siguiente"
-          disabled={pagina >= ULTIMA}
+          disabled={pagina >= ultimaParada()}
           onClick={() => avanzar(1)}
         />
       </nav>

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { efectos } from '@/motor/audio/efectos.js';
 import { posicionSello } from '@/motor/laminas/sellos.js';
 import { animar, esperar } from '@/motor/libro/animacion.js';
-import { ALTO_HOJA, GROSOR_TAPA, NUM_HOJAS, SEPARACION, mundo } from '@/motor/libro/mundo.js';
+import { ALTO_HOJA, mundo } from '@/motor/libro/mundo.js';
 import { HOJA, MENOS_MOVIMIENTO, curvas, ladoDe, lerp } from '@/nucleo/util.js';
 
 /* sello: baja, golpea, se levanta */
@@ -12,7 +12,7 @@ export async function animarSello(L, onHit) {
     left = ladoDe(L.pg) === 'L',
     x = sx / HOJA.w - (left ? 1 : 0),
     z = (sy / HOJA.h - 0.5) * ALTO_HOJA,
-    y0 = mundo.leaf[1].th + GROSOR_TAPA + NUM_HOJAS * SEPARACION * 0.5 + 0.012;
+    y0 = mundo.leaf[Math.floor(L.pg / 2) + (left ? 0 : 1)].base + 0.012;
   st.visible = true;
   st.position.set(x, 2.4, z);
   await animar(
