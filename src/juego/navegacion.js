@@ -1,7 +1,7 @@
 /** Abrir, hojear y cerrar el pasaporte: encuadres de cámara y botones anclados a las hojas. */
-import { codigo, CAJA_QR } from '@/compartir/codigo.js';
+import { CAJA_QR, cifrar } from '@/compartir/codigo.js';
 import { ladoDe, clamp, HOJA } from '@/nucleo/util.js';
-import { avanceDe, conNombreEnQR, esVisita, fraccion, partida, porcentaje } from '@/nucleo/partida.js';
+import { avanceDe, esVisita, fraccion, partida, porcentaje } from '@/nucleo/partida.js';
 import { esVertical, util } from '@/nucleo/pantalla.js';
 import { refs } from '@/nucleo/refs.js';
 import { leer, setUi } from '@/nucleo/tienda.js';
@@ -130,7 +130,7 @@ export function colocarAccesos() {
 let datosPintados = '';
 /** La hoja de datos lleva un QR con el avance: se repinta solo si cambió. */
 export function datosAlDia(forzar = false) {
-  const v = codigo.cifrar(partida, conNombreEnQR());
+  const v = cifrar(partida);
   if (texturas[1] && (forzar || v !== datosPintados)) pintarHoja(1);
   datosPintados = v;
 }
@@ -163,6 +163,7 @@ export async function abrirLibro() {
   setUi({ ocupado: true, pagina: 1 });
   mostrar('abriendo');
   prepararHojas(1);
+  datosAlDia(); // el QR de la hoja pudo quedar viejo si se coloreó antes de cerrar
   await Promise.all([pasarHojas(1), moverCamara(encuadreDe(destino), 1500)]);
   setUi({ ocupado: false });
   mostrar(destino);

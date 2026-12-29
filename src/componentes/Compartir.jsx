@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { codigo } from '@/compartir/codigo.js';
-import { conNombreEnQR, esVisita, partida, selladas } from '@/nucleo/partida.js';
+import { enlaceDe, matrizQR } from '@/compartir/codigo.js';
+import { conFirmaEnQR, conNombreEnQR, empezadas, esVisita, partida, selladas } from '@/nucleo/partida.js';
 import { useTienda } from '@/nucleo/tienda.js';
 import { descargarTarjeta } from '@/juego/descargas.js';
-import { alternarNombre } from '@/juego/visitas.js';
+import { alternarFirma, alternarNombre } from '@/juego/visitas.js';
 import { Dialogo } from './Dialogo.jsx';
 import { Interruptor } from './Sonido.jsx';
 
@@ -26,19 +26,23 @@ function CodigoQR({ matriz }) {
   );
 }
 
-function resumenDe(n) {
-  if (n === 12) return 'Las doce hojas selladas';
-  return n === 1 ? '1 hoja sellada de 12' : `${n} hojas selladas de 12`;
+function resumenDe(sellos, enCurso) {
+  if (sellos === 12) return 'Las doce hojas selladas';
+  const hechas = sellos === 1 ? '1 hoja sellada de 12' : `${sellos} hojas selladas de 12`;
+  if (!enCurso) return hechas;
+  return `${hechas} y ${enCurso} ${enCurso === 1 ? 'empezada' : 'empezadas'}`;
 }
 
 function Contenido() {
   const conNombre = useTienda(conNombreEnQR);
+  const conFirma = useTienda(conFirmaEnQR);
+  const tieneFirma = useTienda(() => !!partida.who.trazos);
   const tieneNombre = useTienda(() => !!partida.who.nombre);
-  const resumen = resumenDe(useTienda(selladas));
-  const matriz = codigo.qr(partida, conNombre);
+  const resumen = resumenDe(useTienda(selladas), useTienda(empezadas));
+  const matriz = matrizQR(partida);
   const [aviso, setAviso] = useState('');
   const [enlace, setEnlace] = useState('');
-  const url = () => codigo.url(partida, conNombreEnQR());
+  const url = () => enlaceDe(partida);
 
   const copiar = async () => {
     try {
@@ -77,7 +81,12 @@ function Contenido() {
             Mostrar mi nombre
           </Interruptor>
         )}
-        <small>Tu foto, firma, fecha de nacimiento y país de origen no van en el código.</small>
+        {tieneFirma && (
+          <Interruptor id="qf" activo={conFirma} alCambiar={alternarFirma}>
+            Mostrar mi firma
+          </Interruptor>
+        )}
+        <small>Tu foto, fecha de nacimiento y país de origen no van en el código.</small>
         <div className="fila">
           <button type="button" className="btn" id="qCop" onClick={copiar}>
             Copiar enlace

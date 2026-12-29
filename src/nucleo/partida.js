@@ -5,8 +5,8 @@ import { LAMINAS } from '@/motor/laminas/niveles.js';
 const CLAVE = 'pasaporte-colorear-v2';
 
 const NUEVA = {
-  // pais: código ISO; nacimiento: AAAA-MM-DD
-  who: { nombre: '', pais: '', nacimiento: '', fav: '', foto: '', firma: '', fecha: 0 },
+  // pais: código ISO; nacimiento: AAAA-MM-DD; trazos: la firma como líneas, para el código QR
+  who: { nombre: '', pais: '', nacimiento: '', fav: '', foto: '', firma: '', trazos: null, fecha: 0 },
   lv: {}, // por especie: { open, f: '0101…' (zonas pintadas), done: fecha del sello, t: ms coloreando }
   snd: true,
   mus: true,
@@ -47,7 +47,7 @@ export function recuperar() {
 export function visitar(otra) {
   const mia = propia || partida;
   propia = mia;
-  partida = { ...otra, ...preferencias(), qn: true };
+  partida = { ...otra, ...preferencias(), qn: true, qf: true };
 }
 
 /** Vuelve a mi pasaporte. Las preferencias de sonido cambiadas durante la visita se conservan. */
@@ -75,3 +75,6 @@ export const fraccion = (lamina) => (avanceDe(lamina).f.split('1').length - 1) /
 export const porcentaje = (p) => (p >= 1 ? 100 : Math.min(99, Math.floor(p * 100)));
 export const selladas = () => LAMINAS.filter((l) => partida.lv[l.key]?.done).length;
 export const conNombreEnQR = () => partida.qn !== false;
+export const conFirmaEnQR = () => partida.qf !== false;
+/** Láminas con algo pintado pero sin sello. */
+export const empezadas = () => LAMINAS.filter((l) => !avanceDe(l).done && avanceDe(l).open).length;

@@ -1,5 +1,5 @@
 import { nombrePais } from '@/datos/paises.js';
-import { CAJA_QR, codigo } from '@/compartir/codigo.js';
+import { CAJA_QR, matrizQR, pintarQR } from '@/compartir/codigo.js';
 import { numeroHoja } from '@/motor/laminas/hojas.js';
 import { LAMINAS } from '@/motor/laminas/niveles.js';
 import { cumbre, curva, entintar, papelSeguridad, trenza } from '@/motor/laminas/papel.js';
@@ -252,12 +252,12 @@ export function pintarDatos(c, S) {
   c.font = '600 21px Figtree,sans-serif';
   c.fillText('Recuerdo para jugar. No es un documento oficial ni sirve para viajar.', 78, 1272);
   {
-    const M = codigo.qr(S, S.qn !== false),
+    const M = matrizQR(S),
       { x, y, w: z } = CAJA_QR;
     if (M) {
       c.fillStyle = '#fff';
       c.fillRect(x, y, z, z);
-      codigo.pintar(c, M, x, y, z);
+      pintarQR(c, M, x, y, z);
       c.strokeStyle = '#1c2f3655';
       c.lineWidth = 1.4;
       c.strokeRect(x, y, z, z);

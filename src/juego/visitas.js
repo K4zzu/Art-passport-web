@@ -1,7 +1,8 @@
 /** Compartir el avance por QR o enlace, y mirar el pasaporte de otra persona. */
-import { codigo } from '@/compartir/codigo.js';
+import { abrir } from '@/compartir/codigo.js';
 import {
   avanceDe,
+  conFirmaEnQR,
   conNombreEnQR,
   esVisita,
   guardar,
@@ -18,7 +19,7 @@ import { cargarRetratos } from './titular.js';
 
 /** Si el enlace trae un pasaporte válido, lo pone en pantalla. */
 export function leerEnlace() {
-  const otra = codigo.abrir(location.hash);
+  const otra = abrir(location.hash);
   if (!otra) return false;
   visitar(otra);
   return true;
@@ -50,8 +51,14 @@ export async function volverAlMio() {
 
 /** Alguien abrió otro enlace con la página ya cargada. */
 export async function alCambiarEnlace() {
+  if (!abrir(location.hash)) return;
   const { modo, ocupado } = leer();
-  if (ocupado || !['portada', 'libro'].includes(modo) || !codigo.abrir(location.hash)) return;
+  if (ocupado || !['portada', 'libro'].includes(modo)) {
+    // en medio de una lámina o del formulario: se guarda y se abre el enlace desde cero
+    guardar();
+    location.reload();
+    return;
+  }
   if (modo === 'libro') await cerrarLibro();
   if (leerEnlace()) await repintarTodo();
 }
@@ -66,6 +73,12 @@ export function abrirCompartir() {
 
 export function alternarNombre() {
   partida.qn = !conNombreEnQR();
+  guardar();
+  datosAlDia();
+}
+
+export function alternarFirma() {
+  partida.qf = !conFirmaEnQR();
   guardar();
   datosAlDia();
 }

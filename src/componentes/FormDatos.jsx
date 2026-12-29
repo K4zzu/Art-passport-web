@@ -97,7 +97,9 @@ export function FormDatos() {
       </div>
       <Firma visible={visible} />
       <small>
-        Tus datos y tu foto se quedan en este navegador. No pongas números de documento: esto es para jugar.
+        Tus datos y tu foto se quedan en este navegador. Si compartes tu pasaporte, solo viajan tu nombre y tu
+        firma, y puedes quitarlos. No pongas números de documento y, mejor, no uses tu firma real: esto es
+        para jugar.
       </small>
     </form>
   );

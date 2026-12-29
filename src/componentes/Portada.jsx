@@ -1,9 +1,18 @@
-import { esVisita, partida, selladas } from '@/nucleo/partida.js';
+import { empezadas, esVisita, partida, selladas } from '@/nucleo/partida.js';
 import { useTienda } from '@/nucleo/tienda.js';
 import { entrarAlPasaporte } from '@/juego/gestos.js';
 import { volverAlMio } from '@/juego/visitas.js';
 
-function textos({ nombre, visita, sellos, error }) {
+function avanceVisita(sellos, enCurso) {
+  if (sellos === 12) return 'Pasaporte completo: las doce hojas ya tienen su sello.';
+  if (!sellos && !enCurso) return 'Todavía no ha coloreado ninguna hoja.';
+  const partes = [];
+  if (sellos) partes.push(`${sellos} de 12 hojas selladas`);
+  if (enCurso) partes.push(enCurso === 1 ? '1 hoja empezada' : `${enCurso} hojas empezadas`);
+  return `Lleva ${partes.join(' y ')}. Ábrelo y mira sus láminas.`;
+}
+
+function textos({ nombre, visita, sellos, enCurso, error }) {
   if (error)
     return {
       titulo: 'Pasaporte para colorear',
@@ -14,12 +23,7 @@ function textos({ nombre, visita, sellos, error }) {
   if (visita)
     return {
       titulo: nombre ? `Pasaporte de ${nombre.split(' ')[0]}` : 'Pasaporte para colorear',
-      parrafo:
-        sellos === 12
-          ? 'Pasaporte completo: las doce hojas ya tienen su sello.'
-          : sellos
-            ? `Lleva ${sellos} de 12 hojas selladas. Ábrelo y mira sus láminas.`
-            : 'Todavía no tiene hojas selladas, pero ya empezó su viaje.',
+      parrafo: avanceVisita(sellos, enCurso),
       boton: 'Ver su pasaporte',
     };
   return {
@@ -37,8 +41,9 @@ export function Portada() {
   const visita = useTienda(esVisita);
   const nombre = useTienda(() => partida.who.nombre);
   const sellos = useTienda(selladas);
+  const enCurso = useTienda(() => (listo ? empezadas() : 0));
   const pideToque = useTienda((ui) => ui.pideToque);
-  const { titulo, parrafo, boton } = textos({ nombre, visita, sellos, error });
+  const { titulo, parrafo, boton } = textos({ nombre, visita, sellos, enCurso, error });
   return (
     <main id="home" className={oculta ? 'fuera' : ''}>
       <h1>{titulo}</h1>

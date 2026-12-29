@@ -56,8 +56,13 @@ src/
 La partida es un objeto mutable porque el motor la lee en cada fotograma. Los componentes se enteran de los
 cambios con `useTienda(selector)`, que solo los vuelve a pintar si cambia el dato que usan.
 
-Los datos personales se guardan en `localStorage`. La foto, la firma, la fecha de nacimiento y el país de origen nunca
-van en el código QR.
+Los datos personales se guardan en `localStorage`. En el enlace y el QR viajan los sellos, cada zona pintada, la
+especie favorita y la fecha de expedición; también el nombre y la firma, que se pueden quitar en la ventana de
+compartir. La foto, la fecha de nacimiento y el país de origen nunca van.
+
+El formato del enlace tiene versión (`src/compartir/codigo.js`). Si lo cambias, sube `VERSION` y conserva la lectura
+de las anteriores: hay enlaces y QR impresos por ahí. Tampoco cambies el orden de los colores ni de las zonas en
+`laminas.json`.
 
 three.js está fijado en 0.158 porque el holograma y la brisa modifican sus shaders internos: si lo actualizas,
 revisa los `onBeforeCompile`.
